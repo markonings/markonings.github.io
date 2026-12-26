@@ -70,11 +70,13 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .ai .tile { color: #fff; text-decoration: none; }
 .ai .row { height: auto; }
 .ai .tile .pic { flex: none; aspect-ratio: 1.17; display: flex; justify-content: center; gap: 4%; padding: 6% 0 0; background: var(--f); }
-.ai img { width: 43%; height: auto; align-self: flex-start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; }
-.ai img + img { margin-top: 7%; }
+.ai .pic img { width: 43%; height: auto; align-self: flex-start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; }
+.ai .pic img + img { margin-top: 7%; }
 .ai .tile .cap { flex: 1; padding: 20px 22px 24px; white-space: normal; }
-.ai b { display: block; font: 900 clamp(1.7rem, 3vw, 2.5rem)/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
-.ai small { margin-top: 8px; font-size: 1.02rem; max-width: 46ch; line-height: 1.35; }
+.app { display: flex; align-items: center; gap: 14px; }
+.app img { flex: none; width: 60px; height: 60px; border-radius: 17px; box-shadow: 0 0 0 3px #fff; }
+.ai b { display: block; font: 900 clamp(1.6rem, 2.5vw, 2.1rem)/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
+.ai small { margin-top: 14px; font-size: 1.02rem; max-width: 46ch; line-height: 1.35; }
 .ai u { display: inline-block; margin-top: 12px; font-size: 1.02rem; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 .end { background: var(--blue); padding: clamp(40px, 6vw, 80px) max(20px, calc(50vw - 640px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
@@ -143,15 +145,15 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     <div class="row">
       <a class="tile" style="--f:#dfe2ff" href="https://marcogamers.nl/meetinthemiddle/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/mitm-start.png" alt="Startscherm: Spreek af in het midden"><img src="apps/mitm-result.png" alt="Uitkomst: Lelystad ligt in het midden tussen Groningen en Rotterdam"></span>
-        <span class="cap"><b>Meet in the Middle</b><small>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met de beste plekken om te eten en drinken.</small><u>Open de app</u></span>
+        <span class="cap"><span class="app"><img src="apps/mitm-logo.svg" alt=""><b>Meet in the Middle</b></span><small>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met de beste plekken om te eten en drinken.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#ffd84a" href="https://marcogamers.nl/allergenen-scanner/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/scan-start.png" alt="Startscherm: Wat zit erin"><img src="apps/scan-gerecht.png" alt="Uitkomst voor een tosti zonder kaas: vraag het na"></span>
-        <span class="cap"><b>Allergenenscanner</b><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
+        <span class="cap"><span class="app"><img src="apps/scan-logo.svg" alt=""><b>Allergenenscanner</b></span><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#ff9d70" href="https://marcogamers.nl/yoto-labels/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/yoto-start.png" alt="Startscherm: Print je eigen Yoto labels"><img src="apps/yoto-vel.png" alt="Voorbeeld van een stickervel met negen labels"></span>
-        <span class="cap"><b>Yoto Label Maker</b><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
+        <span class="cap"><span class="app"><img src="apps/yoto-logo.svg" alt=""><b>Yoto Label Maker</b></span><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
       </a>
     </div>
   </section>
