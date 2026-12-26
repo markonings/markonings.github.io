@@ -86,6 +86,7 @@ dialog[open] { animation: pop .35s var(--spring); }
 dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #media { aspect-ratio: var(--ar, 1.78); background: var(--ink); }
 #media > * { object-fit: contain; }
+.staand #media { width: 100%; max-height: calc(100dvh - 310px); }  /* houdt de tekst in beeld */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 20px 22px 24px; }
 .about h3 { font: 900 1.7rem/1.02 var(--display); font-stretch: 84%; letter-spacing: -.02em; margin-top: 4px; }
 .about > div { display: contents; }
@@ -166,8 +167,8 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
         { v: 'KNHB-Bender', brand: 'Bender × KNHB', name: 'Hockey is niet voor kakkers', award: 'Grand Prix Content, Goud', g: 1.9, cls: 'pick wide', link: 'https://megawatt.agency/nl/work/knhb/', text: 'In aanloop naar het WK Hockey 2026 trok Het Commentaarhokkie, een omgebouwde caravan, door het land. Daarin nam YouTuber Bender vooroordelen over hockey onder de loep, voor jongeren die hockey nog niet bovenaan hun lijstje hebben staan. Een longform video op zijn kanaal, aangevuld met snippets via Bender en hockey.nl.' },
         { p: 'knhb-worldcup-dooh', brand: 'KNHB', name: 'FIH Hockey World Cup 2026', ar: 1.458, pos: '42% top', cls: 'wide', text: 'DOOH-campagne voor het WK Hockey 2026 in Amsterdam. Massacommunicatie langs de A2/A10.' } ] },
       { h: 'clamp(480px, 64vw, 800px)', items: [
-        { v: 'KNHB-GemGuards', brand: 'Rabobank × KNHB', name: 'GemGuards', ar: .5625, cls: 'port' },
-        { v: 'KNHB-Turfy', brand: 'KNHB', name: 'Turfy Gang', sub: true, ar: .5625, cls: 'port' },
+        { v: 'KNHB-GemGuards', brand: 'Rabobank × KNHB', name: 'Gem Guards', ar: .5625, cls: 'port', text: 'Sieraden zijn verboden op het hockeyveld, een bitje niet. Daarom maakten Rabobank en de KNHB bitjes met tooth gems, waarmee Frédérique Matla en Terrance Pieters op het WK 2026 toch hun eigen stijl lieten zien.' },
+        { v: 'KNHB-Turfy', brand: 'KNHB', name: 'Turfy Gang', sub: true, ar: .5625, cls: 'port', text: 'Turfy Gang maakte van hun hit Sexy Ladies een WK-versie voor de Oranje Dames: Hockey Ladies. Tijdens het WK 2026 klonk het nummer in het Wagener Stadion als Nederland scoorde.' },
         { p: 'knhb-hgc', brand: 'KNHB × HGC', name: 'Lekker buiten spelen', ar: .5625, cls: 'tall', text: 'Ledenwervingscampagne voor de hockeyclub. Lokaal geactiveerd in samenwerking met HGC.' } ] } ] },
     { name: 'CUPRA', via: 'voor Pon', c: '#00738a', rows: [
       { items: [
@@ -236,6 +237,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     if (!b) return;
     const x = all[b.dataset.i], d = $('dlg');
     d.style.setProperty('--ar', x.ar || 1.778);
+    d.classList.toggle('staand', x.ar < 1);
     $('media').innerHTML = pic(x);
     const v = $('media').querySelector('video');
     if (v) { v.controls = true; v.muted = true; v.play().catch(() => {}); }
