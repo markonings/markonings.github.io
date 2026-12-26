@@ -98,6 +98,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
+@media (min-width: 701px) and (max-width: 1000px) {
+  .ai .row { flex-wrap: wrap; }
+  .ai .tile { flex-basis: calc(50% - 2px); }
+  .ai .tile:nth-child(3) { flex-direction: row; flex-basis: 100%; }
+  .ai .tile:nth-child(3) .pic { width: 50%; }
+  .ai .tile:nth-child(3) .cap { align-self: center; }
+}
 @media (hover: hover) and (min-width: 701px) { .ai .row .tile:hover { flex-grow: 1; } }
 @media (max-width: 700px) {
   .name-s { font-size: 15cqw; }
@@ -141,6 +148,10 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
       <a class="tile" style="--f:#ffd84a" href="https://marcogamers.nl/allergenen-scanner/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/scan-start.png" alt="Startscherm: Wat zit erin"><img src="apps/scan-gerecht.png" alt="Uitkomst voor een tosti zonder kaas: vraag het na"></span>
         <span class="cap"><b>Allergenenscanner</b><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
+      </a>
+      <a class="tile" style="--f:#ff9d70" href="https://marcogamers.nl/yoto-labels/" target="_blank" rel="noopener">
+        <span class="pic"><img src="apps/yoto-start.png" alt="Startscherm: Print je eigen Yoto labels"><img src="apps/yoto-vel.png" alt="Voorbeeld van een stickervel met negen labels"></span>
+        <span class="cap"><b>Yoto Label Maker</b><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
       </a>
     </div>
   </section>
