@@ -24,7 +24,9 @@
   };
 
   // Voor index.html: stuurt alleen iets door als er akkoord is
-  window.meet = (event, data) => { if (actief) dataLayer.push({ event, ...data }); };
+  // GTM onthoudt waarden: maak ze leeg, anders krijgt een LinkedIn-klik de titel van de vorige video mee
+  const leeg = { video_title: undefined, video_brand: undefined, link_location: undefined, app_name: undefined };
+  window.meet = (event, data) => { if (actief) dataLayer.push({ event, ...leeg, ...data }); };
 
   const wis = () => document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => /^_ga/.test(n)).forEach(n =>
     ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(d => {
