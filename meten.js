@@ -14,14 +14,22 @@
   let keuze = lees(KEY), actief = false;
 
   if (!$('cookies')) {
-    const css = document.createElement('style');
-    css.textContent = `
-.mg-ck{position:fixed;z-index:2000;inset:auto 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;max-width:560px;margin-inline:auto;padding:20px 22px 22px;border:3px solid #ffb0e0;border-radius:28px;background:#0b0d2e;color:#fff;font-size:1rem;line-height:1.4}
+    const css = `
+.mg-ck{position:fixed;z-index:2000;inset:auto 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;width:auto;max-width:560px;margin-inline:auto;padding:20px 22px 22px;border:3px solid #ffb0e0;border-radius:28px;background:#0b0d2e;color:#fff;font-size:1rem;line-height:1.4}
 .mg-ck[hidden]{display:none}.mg-ck p{margin:0;color:#fff}.mg-ck a{color:#fff;font-weight:700;text-underline-offset:4px}
 .mg-ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .mg-ck button{min-height:52px;padding:0 12px;border:0;border-radius:99px;background:#ffb0e0;color:#0b0d2e;font:inherit;font-weight:800;text-align:center;cursor:pointer}
 .mg-ck button:hover{background:#ff94d5}.mg-ck :focus-visible,.mg-ck:focus-visible{outline:3px solid #fff;outline-offset:2px}`;
-    document.head.append(css);
+    // Een CSP zonder 'unsafe-inline' (allergenenscanner) blokkeert een <style>, een stylesheet-object niet
+    try {
+      const blad = new CSSStyleSheet();
+      blad.replaceSync(css);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, blad];
+    } catch {
+      const el = document.createElement('style');
+      el.textContent = css;
+      document.head.append(el);
+    }
     const s = document.createElement('section');
     s.id = 'cookies'; s.className = 'mg-ck'; s.hidden = true; s.tabIndex = -1;
     s.setAttribute('aria-label', 'Cookiekeuze');
