@@ -3,7 +3,11 @@
 Statische site op GitHub Pages (custom domain via `CNAME`).
 
 - `/` – showreel (`index.html` met `videos/`, `posters/`, `photos/`, `apps/`, `fonts/`). Campagnes en volgorde staan in de lijst `clients` onderaan `index.html`. Stijl en lettertypen (SIL OFL) komen van [Meet in the Middle](https://github.com/markonings/meetinthemiddle).
-- `/meten.js` – Google Tag Manager (`GTM-MCHQT8GH`) en de cookiekeuze. GTM laadt pas na akkoord. Events: `video_start`, `video_complete` (90%), `linkedin_click`, `app_click`. Uitleg voor bezoekers staat in `/cookies.html`. Alleen de showreel wordt gemeten, de apps niet.
+- `/meten.js` – Google Tag Manager en de cookiekeuze, gedeeld met Meet in the Middle en Yoto-labels (die laden dit bestand van de hoofdsite). GTM laadt pas na akkoord, per onderdeel een eigen keuze, container en GA4-property:
+  - showreel `GTM-MCHQT8GH` / `G-L30YLXRCKD`: `video_start`, `video_complete` (90%), `linkedin_click`, `app_click` (via een tag in GTM)
+  - Meet in the Middle `GTM-M2PXWM6B` / `G-BCLNN8EEYC` en Yoto `GTM-N4Q84LQH` / `G-96XYCEPVFV`: events gaan rechtstreeks naar GA4 (`data-direct`)
+  - de allergenenscanner meet bewust niets
+- `/cookies.html` – uitleg voor bezoekers. Pas die aan als er iets verandert aan wat je meet, en vóór je een marketingpixel plaatst.
 - `/mkwp/` – Marco Keyword Planner (incl. privacy policy)
 
 Lokaal bekijken:
