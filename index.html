@@ -82,6 +82,18 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .end { background: var(--blue); padding: clamp(40px, 6vw, 80px) max(20px, calc(50vw - 640px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .end p { font: 900 clamp(2.5rem, 7.4vw, 6rem)/.92 var(--display); font-stretch: 84%; letter-spacing: -.02em; }
 
+.legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.legal a, .legal button { min-height: 44px; display: inline-flex; align-items: center; background: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.legal :focus-visible { outline-offset: 2px; }
+
+/* Cookiekeuze: beide knoppen even zwaar */
+.cookies { position: fixed; z-index: 5; inset: auto 12px 12px; max-width: 560px; margin-inline: auto; padding: 20px 22px 22px; border: 3px solid var(--pink); border-radius: 28px; background: var(--ink); }
+.cookies[hidden] { display: none; }
+.cookies a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.cookies button { min-height: 52px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; text-align: center; transition: border-radius .3s var(--spring); }
+.cookies button:hover { border-radius: 14px; }
+
 /* Groot bekijken */
 dialog { width: min(1080px, calc(100vw - 24px), calc((100dvh - 270px) * var(--ar, 1.78))); min-width: min(340px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 36px; background: var(--blue); color: #fff; overflow: auto; }
 dialog[open] { animation: pop .35s var(--spring); }
@@ -131,6 +143,10 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 </style>
 </head>
 <body>
+<section id="cookies" class="cookies" aria-label="Cookiekeuze" tabindex="-1" hidden>
+  <p>Mag ik met Google Analytics meten welk werk je bekijkt? Daarvoor worden cookies geplaatst. <a href="cookies.html">Lees meer</a></p>
+  <div><button type="button" id="cookieNee">Weigeren</button><button type="button" id="cookieJa">Akkoord</button></div>
+</section>
 <header class="top">
   <div class="say">
       <h1 class="name" aria-label="Marco Gamers"><span class="name-s" aria-hidden="true">Marco</span><span class="name-l" aria-hidden="true"><i>G</i><i>a</i><i>m</i><i>e</i><i>r</i><i>s</i></span></h1>
@@ -161,6 +177,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 <footer class="end">
   <p>Zullen we<br>afspreken?</p>
   <a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">Stuur een bericht</a>
+  <div class="legal"><a href="cookies.html">Privacy en cookies</a><button type="button" id="cookieWijzig">Cookiekeuze wijzigen</button></div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -171,6 +188,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
   </div>
 </dialog>
 
+<script src="meten.js"></script>
 <script>
 {
   // v = video, p = foto, ar = beeldverhouding, g = breedte in de rij
@@ -253,7 +271,17 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     d.classList.toggle('staand', x.ar < 1);
     $('media').innerHTML = pic(x);
     const v = $('media').querySelector('video');
-    if (v) { v.controls = true; v.muted = true; v.play().catch(() => {}); }
+    if (v) {
+      v.controls = true; v.muted = true; v.play().catch(() => {});
+      // De film herhaalt zichzelf, dus 'ended' komt nooit: 90% telt als uitgekeken
+      const info = { video_title: x.name, video_brand: x.brand };
+      window.meet?.('video_start', info);
+      v.addEventListener('timeupdate', function klaar() {
+        if (v.currentTime < v.duration * .9) return;
+        v.removeEventListener('timeupdate', klaar);
+        window.meet?.('video_complete', info);
+      });
+    }
     $('dBrand').textContent = x.award ? `${x.brand}. ${x.award}` : x.brand;
     $('dName').textContent = x.name;
     $('dText').textContent = x.text || '';
@@ -262,6 +290,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     if (x.link) $('dLink').firstChild.href = x.link;
     vids.forEach(o => o.pause());
     d.showModal();
+  });
+  // Metingen, zie meten.js
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.hostname.endsWith('linkedin.com')) window.meet?.('linkedin_click', { link_location: a.closest('header') ? 'boven' : 'onder' });
+    else if (a.matches('.ai .tile')) window.meet?.('app_click', { app_name: a.querySelector('b').textContent });
   });
   $('close').onclick = () => $('dlg').close();
   $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
