@@ -70,15 +70,29 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .ai .tile { color: #fff; text-decoration: none; }
 .ai .row { height: auto; }
 .ai .tile .pic { flex: none; aspect-ratio: 1.17; display: flex; justify-content: center; gap: 4%; padding: 6% 0 0; background: var(--f); }
-.ai img { width: 43%; height: auto; align-self: flex-start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; }
-.ai img + img { margin-top: 7%; }
+.ai .pic img { width: 43%; height: auto; align-self: flex-start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; }
+.ai .pic img + img { margin-top: 7%; }
 .ai .tile .cap { flex: 1; padding: 20px 22px 24px; white-space: normal; }
-.ai b { display: block; font: 900 clamp(1.7rem, 3vw, 2.5rem)/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
-.ai small { margin-top: 8px; font-size: 1.02rem; max-width: 46ch; line-height: 1.35; }
+.app { display: flex; align-items: center; gap: 14px; }
+.app img { flex: none; width: 60px; height: 60px; border-radius: 17px; box-shadow: 0 0 0 3px #fff; }
+.ai b { display: block; font: 900 clamp(1.6rem, 2.5vw, 2.1rem)/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
+.ai small { margin-top: 14px; font-size: 1.02rem; max-width: 46ch; line-height: 1.35; }
 .ai u { display: inline-block; margin-top: 12px; font-size: 1.02rem; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 .end { background: var(--blue); padding: clamp(40px, 6vw, 80px) max(20px, calc(50vw - 640px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .end p { font: 900 clamp(2.5rem, 7.4vw, 6rem)/.92 var(--display); font-stretch: 84%; letter-spacing: -.02em; }
+
+.legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.legal a, .legal button { min-height: 44px; display: inline-flex; align-items: center; background: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.legal :focus-visible { outline-offset: 2px; }
+
+/* Cookiekeuze: beide knoppen even zwaar */
+.cookies { position: fixed; z-index: 5; inset: auto 12px 12px; max-width: 560px; margin-inline: auto; padding: 20px 22px 22px; border: 3px solid var(--pink); border-radius: 28px; background: var(--ink); }
+.cookies[hidden] { display: none; }
+.cookies a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.cookies button { min-height: 52px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; text-align: center; transition: border-radius .3s var(--spring); }
+.cookies button:hover { border-radius: 14px; }
 
 /* Groot bekijken */
 dialog { width: min(1080px, calc(100vw - 24px), calc((100dvh - 270px) * var(--ar, 1.78))); min-width: min(340px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 36px; background: var(--blue); color: #fff; overflow: auto; }
@@ -98,6 +112,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
+@media (min-width: 701px) and (max-width: 1000px) {
+  .ai .row { flex-wrap: wrap; }
+  .ai .tile { flex-basis: calc(50% - 2px); }
+  .ai .tile:nth-child(3) { flex-direction: row; flex-basis: 100%; }
+  .ai .tile:nth-child(3) .pic { width: 50%; }
+  .ai .tile:nth-child(3) .cap { align-self: center; }
+}
 @media (hover: hover) and (min-width: 701px) { .ai .row .tile:hover { flex-grow: 1; } }
 @media (max-width: 700px) {
   .name-s { font-size: 15cqw; }
@@ -122,6 +143,10 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 </style>
 </head>
 <body>
+<section id="cookies" class="cookies" aria-label="Cookiekeuze" tabindex="-1" hidden>
+  <p>Mag ik met Google Analytics meten welk werk je bekijkt? Daarvoor worden cookies geplaatst. <a href="cookies.html">Lees meer</a></p>
+  <div><button type="button" id="cookieNee">Weigeren</button><button type="button" id="cookieJa">Akkoord</button></div>
+</section>
 <header class="top">
   <div class="say">
       <h1 class="name" aria-label="Marco Gamers"><span class="name-s" aria-hidden="true">Marco</span><span class="name-l" aria-hidden="true"><i>G</i><i>a</i><i>m</i><i>e</i><i>r</i><i>s</i></span></h1>
@@ -136,11 +161,15 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     <div class="row">
       <a class="tile" style="--f:#dfe2ff" href="https://marcogamers.nl/meetinthemiddle/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/mitm-start.png" alt="Startscherm: Spreek af in het midden"><img src="apps/mitm-result.png" alt="Uitkomst: Lelystad ligt in het midden tussen Groningen en Rotterdam"></span>
-        <span class="cap"><b>Meet in the Middle</b><small>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met de beste plekken om te eten en drinken.</small><u>Open de app</u></span>
+        <span class="cap"><span class="app"><img src="apps/mitm-logo.svg" alt=""><b>Meet in the Middle</b></span><small>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met de beste plekken om te eten en drinken.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#ffd84a" href="https://marcogamers.nl/allergenen-scanner/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/scan-start.png" alt="Startscherm: Wat zit erin"><img src="apps/scan-gerecht.png" alt="Uitkomst voor een tosti zonder kaas: vraag het na"></span>
-        <span class="cap"><b>Allergenenscanner</b><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
+        <span class="cap"><span class="app"><img src="apps/scan-logo.svg" alt=""><b>Allergenenscanner</b></span><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
+      </a>
+      <a class="tile" style="--f:#ff9d70" href="https://marcogamers.nl/yoto-labels/" target="_blank" rel="noopener">
+        <span class="pic"><img src="apps/yoto-start.png" alt="Startscherm: Print je eigen Yoto labels"><img src="apps/yoto-vel.png" alt="Voorbeeld van een stickervel met negen labels"></span>
+        <span class="cap"><span class="app"><img src="apps/yoto-logo.svg" alt=""><b>Yoto Label Maker</b></span><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
       </a>
     </div>
   </section>
@@ -148,6 +177,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 <footer class="end">
   <p>Zullen we<br>afspreken?</p>
   <a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">Stuur een bericht</a>
+  <div class="legal"><a href="cookies.html">Privacy en cookies</a><button type="button" id="cookieWijzig">Cookiekeuze wijzigen</button></div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -158,6 +188,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
   </div>
 </dialog>
 
+<script src="meten.js" data-gtm="GTM-MCHQT8GH" data-ga="G-L30YLXRCKD"></script>
 <script>
 {
   // v = video, p = foto, ar = beeldverhouding, g = breedte in de rij
@@ -240,7 +271,17 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     d.classList.toggle('staand', x.ar < 1);
     $('media').innerHTML = pic(x);
     const v = $('media').querySelector('video');
-    if (v) { v.controls = true; v.muted = true; v.play().catch(() => {}); }
+    if (v) {
+      v.controls = true; v.muted = true; v.play().catch(() => {});
+      // De film herhaalt zichzelf, dus 'ended' komt nooit: 90% telt als uitgekeken
+      const info = { video_title: x.name, video_brand: x.brand };
+      window.meet?.('video_start', info);
+      v.addEventListener('timeupdate', function klaar() {
+        if (v.currentTime < v.duration * .9) return;
+        v.removeEventListener('timeupdate', klaar);
+        window.meet?.('video_complete', info);
+      });
+    }
     $('dBrand').textContent = x.award ? `${x.brand}. ${x.award}` : x.brand;
     $('dName').textContent = x.name;
     $('dText').textContent = x.text || '';
@@ -249,6 +290,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     if (x.link) $('dLink').firstChild.href = x.link;
     vids.forEach(o => o.pause());
     d.showModal();
+  });
+  // Metingen, zie meten.js
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.hostname.endsWith('linkedin.com')) window.meet?.('linkedin_click', { link_location: a.closest('header') ? 'boven' : 'onder' });
+    else if (a.matches('.ai .tile')) window.meet?.('app_click', { app_name: a.querySelector('b').textContent });
   });
   $('close').onclick = () => $('dlg').close();
   $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
