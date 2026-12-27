@@ -43,6 +43,9 @@ video, img { display: block; width: 100%; height: 100%; object-fit: cover; objec
 
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 66px; padding: 0 36px; border-radius: 99px; background: var(--pink); color: var(--ink); font: 850 1.3rem/1 var(--display); font-stretch: 92%; letter-spacing: -.02em; text-decoration: none; transition: border-radius .35s var(--spring), background .2s; }
 .cta:hover { background: var(--pink-2); border-radius: 24px; }
+/* Tweede keuze: wit, roze blijft voor contact */
+.cta-2 { background: #fff; }
+.cta-2:hover { background: #dfe2ff; }
 
 /* Openingsscherm */
 .top { background: var(--blue); padding: clamp(24px, 4vw, 56px) max(20px, calc(50vw - 640px)); }
@@ -188,7 +191,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
   <div class="say">
       <h1 class="name" aria-label="Marco Gamers"><span class="name-s" aria-hidden="true">Marco</span><span class="name-l" aria-hidden="true"><i>G</i><i>a</i><i>m</i><i>e</i><i>r</i><i>s</i></span></h1>
     <div class="under"><p class="role">Integrated Media Comms<span>Ik breng strategie, media en commercie samen. Ruim zes jaar bij bureaus, ruim zes jaar als opdrachtgever.</span></p>
-    <a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="ctas"><a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cta cta-2" href="cv/cv-marco-gamers.pdf" download>Download cv</a></div></div>
   </div>
 </header>
 <main>
@@ -213,7 +216,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 </main>
 <footer class="end">
   <p>Zullen we<br>afspreken?</p>
-  <div class="ctas"><a class="cta" href="mailto:marco.gamers@gmail.com">Mail mij</a><a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+  <div class="ctas"><a class="cta" href="mailto:marco.gamers@gmail.com">Mail mij</a><a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cta cta-2" href="cv/cv-marco-gamers.pdf" download>Download cv</a></div>
   <div class="legal"><a href="cookies.html">Privacy en cookies</a><button type="button" id="cookieWijzig">Cookiekeuze wijzigen</button></div>
 </footer>
 
@@ -383,6 +386,8 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     const a = e.target.closest('a');
     if (!a) return;
     if (a.hostname.endsWith('linkedin.com')) window.meet?.('linkedin_click', { link_location: a.closest('header') ? 'boven' : 'onder' });
+    // cv_download staat niet in de trigger van GTM en gaat daarom rechtstreeks naar GA4
+    else if (a.hasAttribute('download')) window.meet?.('cv_download', { link_location: a.closest('header') ? 'boven' : 'onder' }, true);
     else if (a.matches('.ai .tile')) window.meet?.('app_click', { app_name: a.querySelector('b').textContent });
   });
   $('close').onclick = () => $('dlg').close();
