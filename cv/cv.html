@@ -41,8 +41,14 @@ h2 em { font-style: normal; color: var(--blue); }
 .tot-slot { grid-template-columns: 1fr 1.35fr 1fr; }
 .kan { display: grid; grid-template-columns: 32mm 1fr; gap: .8mm 3mm; }
 .kan dt { font-weight: 800; }
-.apps a { display: block; }
-.apps b { color: var(--blue); }
+/* Slotblok: vol blauw tot aan de rand, net als de kop van vel 1 */
+.page > .ai { margin: auto -11mm -11mm; padding: 6mm 16mm 13mm; background: var(--blue); color: #fff; }
+.ai h2 em { color: var(--pink); }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 4mm; }
+.apps a { display: flex; gap: 3mm; line-height: 1.32; }
+.apps img { flex: none; width: 11mm; height: 11mm; border-radius: 3.1mm; box-shadow: 0 0 0 .5mm #fff; }
+.apps b { display: block; margin-bottom: .4mm; font-size: 10.5pt; font-weight: 800; }
+.page > .ai + footer { color: #fff; }
 .top .site { display: block; font: 900 14pt/1.3 var(--display); font-stretch: 78%; }
 
 .job { display: grid; grid-template-columns: 35mm 1fr; column-gap: 4mm; break-inside: avoid; }
@@ -156,12 +162,6 @@ h2 em { font-style: normal; color: var(--blue); }
       </div>
     </article>
   </div>
-  <h2>Zelf gebouwd met AI, <em>te proberen op marcogamers.nl</em></h2>
-  <div class="group three apps">
-    <p><a href="https://marcogamers.nl/meetinthemiddle/"><b>Meet in the Middle</b>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met plekken om te eten en drinken.</a></p>
-    <p><a href="https://marcogamers.nl/allergenen-scanner/"><b>Allergenenscanner</b>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</a></p>
-    <p><a href="https://marcogamers.nl/yoto-labels/"><b>Yoto Label Maker</b>Maakt van je eigen afbeeldingen een printklaar stickervel voor Yoto-kaarten.</a></p>
-  </div>
   <div class="group">
     <dl class="kan">
       <dt>Strategie en media</dt><dd>Mediastrategie, mediaplanning, kanaalstrategie, search, social, video, programmatic, DOOH, ATL</dd>
@@ -174,6 +174,14 @@ h2 em { font-style: normal; color: var(--blue); }
     <p><b>Opleiding</b>Mini MBA in Marketing, Mark Ritson / Marketing Week, 2021<br>BSc Digital Media &amp; Communications, Hogeschool Utrecht (minor Advertising), 2012</p>
     <p><b>Awards</b>Goud, Grand Prix Content Marketing, KNHB (2026)<br>AMMA Best Use of Data, Enexis (2025)<br>AMMA Best Media Innovation, Ford (2017)<br>Stoov in mijn periode: FD Gazelle, Deloitte Fast50, NL Cross Border Award, FD Oryx</p>
     <p><b>En verder</b>Publicaties: Emerce, Adformatie, Fonk<br>Talen: Nederlands en Engels, vloeiend<br>Buiten werk: voetbalreizen langs stadions en oude voetbalshirts een tweede leven geven</p>
+  </div>
+  <div class="ai">
+    <h2>Zelf gebouwd met AI, <em>probeer ze op marcogamers.nl</em></h2>
+    <div class="apps">
+      <a href="https://marcogamers.nl/meetinthemiddle/"><img src="../apps/mitm-logo.svg" alt=""><span><b>Meet in the Middle</b>Vindt een plaats waar iedereen ongeveer even lang onderweg is.</span></a>
+      <a href="https://marcogamers.nl/allergenen-scanner/"><img src="../apps/scan-logo.svg" alt=""><span><b>Allergenenscanner</b>Laat zien welke allergenen in een product of gerecht kunnen zitten.</span></a>
+      <a href="https://marcogamers.nl/yoto-labels/"><img src="../apps/yoto-logo.svg" alt=""><span><b>Yoto Label Maker</b>Maakt van je eigen afbeeldingen een printklaar stickervel.</span></a>
+    </div>
   </div>
   <footer><span>Marco Gamers</span><a href="https://marcogamers.nl">marcogamers.nl</a><span>2 van 2</span></footer>
 </section>
