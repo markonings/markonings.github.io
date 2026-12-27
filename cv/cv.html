@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cv Marco Gamers</title>
+<meta name="author" content="Marco Gamers">
+<!-- Bron van cv-marco-gamers.pdf (Marcogamers design, twee vellen A4). Zo maak je de pdf: zie README. -->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../fonts/anybody.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { color-scheme: light; --blue: #2b36ff; --pink: #ffb0e0; --ink: #0b0d2e; --soft: #50547f; --lilac: #eceeff; --lilac-2: #dfe2ff; --display: 'Anybody', 'Arial Black', sans-serif; }
+body { background: var(--lilac-2); color: var(--ink); font: 400 9pt/1.4 'Hanken Grotesk', system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.page { position: relative; display: flex; flex-direction: column; gap: 4.5mm; width: 210mm; height: 297mm; margin: 0 auto; padding: 0 11mm 11mm; overflow: hidden; background: var(--lilac); break-after: page; }
+
+.page > * { flex: none; }
+.page:last-child { break-after: auto; }
+.page + .page { padding-top: 9mm; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin: 0 -11mm; padding: 8mm 16mm 6mm; background: var(--blue); color: #fff; }
+h1 { font: 900 26pt/1 var(--display); font-stretch: 88%; letter-spacing: -.02em; }
+h1 span { display: block; margin-top: .03em; color: var(--pink); font-size: 62pt; line-height: .86; white-space: nowrap; }
+h1 i { font-style: normal; font-stretch: var(--w); }
+.top address { padding-bottom: 1mm; font-style: normal; font-weight: 600; line-height: 1.6; text-align: right; }
+.top b { display: block; font-size: 11pt; font-weight: 800; }
+
+h2 { font: 850 18pt/1.04 var(--display); font-stretch: 88%; letter-spacing: -.02em; }
+h2 em { font-style: normal; color: var(--blue); }
+.lead { margin-top: 2mm; font-size: 10pt; font-weight: 500; line-height: 1.4; }
+
+/* Wat bij elkaar hoort staat 4px uit elkaar: buiten 32px, binnen 10px */
+.group { display: grid; gap: 4px; border-radius: 24px; overflow: hidden; }
+.group > * { border-radius: 8px; background: #fff; padding: 2.8mm 5mm; }
+.four { grid-template-columns: 1fr 1fr; }
+.four b, .three b { display: block; margin-bottom: .6mm; font-size: 10.5pt; font-weight: 800; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.tot-slot { grid-template-columns: 1fr 1.35fr 1fr; }
+.kan { display: grid; grid-template-columns: 32mm 1fr; gap: .8mm 3mm; }
+.kan dt { font-weight: 800; }
+/* Slotblok: vol blauw tot aan de rand, net als de kop van vel 1 */
+.page > .ai { margin: auto -11mm -11mm; padding: 6mm 16mm 13mm; background: var(--blue); color: #fff; }
+.ai h2 em { color: var(--pink); }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 4mm; }
+.apps a { display: flex; gap: 3mm; line-height: 1.32; }
+.apps img { flex: none; width: 11mm; height: 11mm; border-radius: 3.1mm; box-shadow: 0 0 0 .5mm #fff; }
+.apps b { display: block; margin-bottom: .4mm; font-size: 10.5pt; font-weight: 800; }
+.page > .ai + footer { color: #fff; }
+.top .site { display: block; font: 900 14pt/1.3 var(--display); font-stretch: 78%; }
+
+.job { display: grid; grid-template-columns: 35mm 1fr; column-gap: 4mm; break-inside: avoid; }
+.job .when { font-weight: 600; color: var(--soft); }
+.job .who { display: block; margin-bottom: .8mm; font: 900 14pt/1 var(--display); font-stretch: 78%; letter-spacing: -.01em; color: var(--blue); }
+.job h3 { font-size: 11pt; font-weight: 800; line-height: 1.25; }
+.job .kop { margin-left: 1.5mm; font-size: 8.7pt; font-weight: 700; color: var(--blue); }
+.job h3 + p { margin-top: .6mm; }
+.job ul { margin-top: .8mm; padding-left: 3.6mm; }
+.job li { margin-top: .3mm; }
+.job li::marker { color: var(--blue); }
+
+.page footer { position: absolute; inset: auto 16mm 4.5mm; display: flex; justify-content: space-between; font-size: 8pt; font-weight: 600; color: var(--soft); }
+@media screen { .page { margin-block: 8mm; } }
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="top">
+    <h1>Marco <span><i style="--w:50%">G</i><i style="--w:78%">a</i><i style="--w:104%">m</i><i style="--w:122%">e</i><i style="--w:78%">r</i><i style="--w:50%">s</i></span></h1>
+    <address><b>Strategy Consultant &amp; Media Lead</b><a href="mailto:marco.gamers@gmail.com">marco.gamers@gmail.com</a><br><a href="https://www.linkedin.com/in/marcogamers">linkedin.com/in/marcogamers</a><br>Bekijk mijn werk op<a class="site" href="https://marcogamers.nl">marcogamers.nl</a></address>
+  </header>
+  <div>
+    <h2>Klanten die komen voor één vraag, <em>en blijven</em></h2>
+    <p class="lead">NS kwam met één adviesvraag, inmiddels is het een meerjarig partnerschap. De KNHB vroeg me voor twee maanden, het werden er vijftien. Ik breng strategie, media en commercie samen, werk elke dag met AI en ken de klantkant van binnenuit door Sonos, Pon en Stoov.</p>
+  </div>
+  <div class="group four">
+    <p><b>Relaties uitbouwen</b>Eerst luisteren, dan adviseren, en de klant eigenaar maken van het plan. Zo komt de volgende vraag van de klant zelf.</p>
+    <p><b>AI als dagelijks gereedschap</b>Ik ontwerp mijn eigen AI-tools voor onderzoek, mediaplanning en campagnecontrole. Zo blijft er meer tijd over voor de klant.</p>
+    <p><b>Mensen inhoudelijk verder helpen</b>Coaching in nieuwe rollen bij NS, een KPI-workshop bij de KNHB, een kennissessie over DOOH bij iO.</p>
+    <p><b>Beide kanten van de tafel</b>Ruim zes jaar bij bureaus en ruim zes jaar als opdrachtgever. Ik weet waar het schuurt en waarom iemand blijft.</p>
+  </div>
+  <div class="group">
+    <article class="job">
+      <p class="when"><span class="who">iO</span>08-2024 – heden</p>
+      <div><h3>Strategy Consultant &amp; Media Lead <span class="kop">Van één adviesvraag naar een meerjarig partnerschap</span></h3>
+        <p>Ik adviseer Nederlandse en Belgische opdrachtgevers over marketing en media, van strategisch vraagstuk tot mediaplan. Daarnaast werk ik aan pitches en tenders en bouw ik mee aan het media-aanbod van iO zelf.</p>
+        <ul>
+          <li><b>Van adviesvraag naar strategisch partner bij NS.</b> Begon met een collega-consultant met 25+ gesprekken en een advies dat de basis werd voor een nieuwe marketinginrichting. Daarna volgden coaching, een nieuwe kanaalstrategie en het inwerken van nieuwe rollen.</li>
+          <li><b>Nieuwe business.</b> Hielp mee drie pitches te winnen in één jaar en bouwde diverse accounts uit.</li>
+          <li><b>Fundament voor media.</b> Trek de mediapropositie en de professionalisering van media-inkoop in Nederland, en ben hét aanspreekpunt voor publishers.</li>
+          <li><b>AI in de praktijk.</b> Ontwierp herbruikbare workflows voor media- en klantonderzoek, waarmee pitches en aanbestedingen een aanmerkelijk kortere doorlooptijd hebben.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">KNHB</span>via iO<br>08-2025 – 11-2026</p>
+      <div><h3>Interim Digital Marketing Manager <span class="kop">Een WK in eigen land, uitverkocht</span></h3>
+        <p>Twee dagen per week verantwoordelijk voor campagnes en paid media, CRM en data, in een team van zes. Daarnaast werkte ik aan partnerships en de vraag hoe je jongeren aan hockey bindt.</p>
+        <ul>
+          <li><b>Van twee naar vijftien maanden.</b> Begonnen als korte invulling, verlengd tot na het WK.</li>
+          <li><b>Uitverkocht, en goud.</b> Het WK en de merchandise raakten uitverkocht, en ons werk won goud bij de Grand Prix Content Marketing.</li>
+          <li><b>Kaartverkoop van A tot Z.</b> Richtte ticketing en contactstrategie in en jaagde de verkoop aan met campagnes.</li>
+          <li><b>Teamaansturing.</b> Introduceerde nieuwe manieren van werken in team en organisatie.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">SEAT &amp; CUPRA</span>Pon Automobielhandel<br>03-2023 – 08-2024</p>
+      <div><h3>Digital Media Manager <span class="kop">Van internationale merkambitie tot de dealer om de hoek</span></h3>
+        <p>Verantwoordelijk voor de jaarlijkse kanaalstrategie en digitale mediaplanning van beide merken in Nederland. De schakel tussen interne teams, internationale stakeholders en dealers.</p>
+        <ul>
+          <li><b>Betere campagnes door een betere samenwerking.</b> Zette een nieuwe werkwijze met het mediabureau neer, waarmee de campagneprestaties omhooggingen.</li>
+          <li><b>Landelijk én lokaal.</b> Stemde de aanpak af met 100+ dealers per merk en legde het datafundament voor direct consumentencontact.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <footer><span>Marco Gamers</span><a href="https://marcogamers.nl">marcogamers.nl</a><span>1 van 2</span></footer>
+</section>
+
+<section class="page">
+  <div class="group">
+    <article class="job">
+      <p class="when"><span class="who">Stoov</span>03-2022 – 03-2023</p>
+      <div><h3>Head of Growth en MT-lid <span class="kop">Groeien terwijl de markt kromp</span></h3>
+        <p>Als MT-lid verantwoordelijk voor groeistrategie, merkcommunicatie en media, inclusief CRM, marketplaces en de internationale uitrol. Ik gaf leiding aan drie mensen.</p>
+        <ul>
+          <li><b>150% omzetgroei, dwars tegen de stroom in.</b> In het jaar dat het consumentenvertrouwen een historisch dieptepunt bereikte.</li>
+          <li><b>Internationale uitrol.</b> Lanceerde het merk in vier nieuwe landen en zette de allereerste merkcampagne neer.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">Sonos</span>02-2019 – 03-2022</p>
+      <div><h3>Global Digital Media Manager <span class="kop">Aan het roer van digital media, wereldwijd</span></h3>
+        <p>Verantwoordelijk voor de digitale mediastrategie en campagnes van Sonos over de hele wereld, van merk tot performance. Ik stuurde het internationale mediabureau aan, met teams in New York, Londen en Melbourne.</p>
+        <ul>
+          <li><b>Van onderbuik naar bewijs.</b> Bouwde met een bureau een marketing mix model, de basis onder wereldwijde campagnebudgetten en de rapportage op C&#8209;level.</li>
+          <li><b>Merk én performance meetbaar.</b> Ontwikkelde KPI-frameworks en dashboards, waarmee ook de opbrengst van merkinvesteringen aantoonbaar werd.</li>
+          <li><b>Eén lijn over alle regio’s.</b> Zette de governance neer, waarmee alle regio’s op dezelfde manier plannen, meten en beslissen.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">Sonos</span>12-2017 – 02-2019</p>
+      <div><h3>Performance Media Lead EMEA &amp; APAC</h3>
+        <p>Leidde performance media in twee regio’s. Na veertien maanden volgde de wereldwijde rol.</p>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">WPP Media</span>GroupM / Mindshare<br>02-2014 – 12-2017</p>
+      <div><h3>Campaign Manager</h3>
+        <p>Search-, display- en videocampagnes bij Mindshare en Blue Mango, voor merken als Ford en Vodafone. Won met Ford een AMMA Award.</p>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when"><span class="who">Yourzine</span>via LSG<br>2012 – 02-2014</p>
+      <div><h3>CRM Campaign Developer / Online Marketer</h3>
+        <p>Geautomatiseerde CRM-campagnes voor onder meer IKEA, HEMA, Jumbo en Avero Achmea.</p>
+      </div>
+    </article>
+  </div>
+  <div class="group">
+    <dl class="kan">
+      <dt>Strategie en media</dt><dd>Mediastrategie, mediaplanning, kanaalstrategie, search, social, video, programmatic, DOOH, ATL</dd>
+      <dt>Klant en commercie</dt><dd>Klantgroei, pitches en tenders, stakeholdermanagement, bureauaansturing, CRM</dd>
+      <dt>Data, effect en AI</dt><dd>Marketing mix modelling, KPI-frameworks, brand tracking, effectonderzoek, AI-workflows</dd>
+      <dt>Tools</dt><dd>GA4, Looker Studio, Google Ads, Google Ad Manager, Meta, LinkedIn, Adform, CM.com, Claude, n8n</dd>
+    </dl>
+  </div>
+  <div class="group three tot-slot">
+    <p><b>Opleiding</b>Mini MBA in Marketing, Mark Ritson / Marketing Week, 2021<br>BSc Digital Media &amp; Communications, Hogeschool Utrecht (minor Advertising), 2008 – 2012</p>
+    <p><b>Awards</b>Goud, Grand Prix Content Marketing, KNHB (2026)<br>AMMA Best Use of Data, Enexis (2025)<br>AMMA Best Media Innovation, Ford (2017)<br>Stoov in mijn periode: FD Gazelle, Deloitte Fast50, NL Cross Border Award, FD Oryx</p>
+    <p><b>En verder</b>Publicaties: Emerce, Adformatie, Fonk<br>Talen: Nederlands en Engels, vloeiend<br>Buiten werk: voetbalreizen langs stadions en oude voetbalshirts een tweede leven geven</p>
+  </div>
+  <div class="ai">
+    <h2>Zelf gebouwd met AI, <em>probeer ze op marcogamers.nl</em></h2>
+    <div class="apps">
+      <a href="https://marcogamers.nl/meetinthemiddle/"><img src="../apps/mitm-logo.svg" alt=""><span><b>Meet in the Middle</b>Vindt een plaats waar iedereen ongeveer even lang onderweg is.</span></a>
+      <a href="https://marcogamers.nl/allergenen-scanner/"><img src="../apps/scan-logo.svg" alt=""><span><b>Allergenenscanner</b>Laat zien welke allergenen in een product of gerecht kunnen zitten.</span></a>
+      <a href="https://marcogamers.nl/yoto-labels/"><img src="../apps/yoto-logo.svg" alt=""><span><b>Yoto Label Maker</b>Maakt van je eigen afbeeldingen een printklaar stickervel.</span></a>
+    </div>
+  </div>
+  <footer><span>Marco Gamers</span><a href="https://marcogamers.nl">marcogamers.nl</a><span>2 van 2</span></footer>
+</section>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marco Gamers — Showreel</title>
-<meta name="description" content="Showreel van Marco Gamers, Integrated Media Comms: campagnes voor KNHB, Rabobank, CUPRA, Stoov, Sonos en Liverpool FC, plus eigen AI-projecten.">
+<meta name="description" content="Showreel van Marco Gamers, Strategy Consultant &amp; Media Lead: campagnes voor KNHB, Rabobank, CUPRA, Stoov, Sonos en Liverpool FC, plus eigen AI-projecten.">
 <meta name="theme-color" content="#2b36ff">
 <link rel="canonical" href="https://marcogamers.nl/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,10 +14,10 @@
 <meta property="og:url" content="https://marcogamers.nl/">
 <meta property="og:title" content="Marco Gamers — Showreel">
 <meta property="og:description" content="Campagnes voor KNHB, Rabobank, CUPRA, Stoov, Sonos en Liverpool FC, plus eigen AI-projecten.">
-<meta property="og:image" content="https://marcogamers.nl/og.png">
+<meta property="og:image" content="https://marcogamers.nl/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marco Gamers, Integrated Media Comms">
+<meta property="og:image:alt" content="Marco Gamers, Strategy Consultant &amp; Media Lead">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +43,9 @@ video, img { display: block; width: 100%; height: 100%; object-fit: cover; objec
 
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 66px; padding: 0 36px; border-radius: 99px; background: var(--pink); color: var(--ink); font: 850 1.3rem/1 var(--display); font-stretch: 92%; letter-spacing: -.02em; text-decoration: none; transition: border-radius .35s var(--spring), background .2s; }
 .cta:hover { background: var(--pink-2); border-radius: 24px; }
+/* Tweede keuze: wit, roze blijft voor contact */
+.cta-2 { background: #fff; }
+.cta-2:hover { background: #dfe2ff; }
 
 /* Openingsscherm */
 .top { background: var(--blue); padding: clamp(24px, 4vw, 56px) max(20px, calc(50vw - 640px)); }
@@ -54,7 +57,9 @@ video, img { display: block; width: 100%; height: 100%; object-fit: cover; objec
 .name-l i { font-style: normal; font-stretch: 50%; animation: widen .9s .15s var(--spring) backwards; }
 .name-l i:nth-child(3) { font-stretch: 104%; }
 .name-l i:nth-child(4) { font-stretch: 122%; }
+.role { flex: 1 1 280px; }
 .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: clamp(22px, 2.6vw, 34px); }
+.role span { display: block; max-width: 44ch; margin-top: .3em; font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 500; }
 .role { font-size: clamp(1.2rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.25; }
 
 /* Per merk een vol kleurvlak, blokken met 4px ertussen */
@@ -64,7 +69,7 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .client h2 { padding: .24em 22px .2em; border-radius: 10px; background: var(--c); font: 900 clamp(3.4rem, 13vw, 10.5rem)/.86 var(--display); font-stretch: 140%; letter-spacing: -.03em; white-space: nowrap; }
 .client h2 span { display: inline-block; }
 .client h2:has(small) { padding-bottom: 6px; }
-.client h2 small { display: block; margin: 0 0 14px; font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: 0; }
+.client h2 small { display: block; white-space: normal; margin: 0 0 14px; font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: 0; }
 .row { display: flex; gap: 4px; height: var(--h, clamp(280px, 31vw, 410px)); }
 .tile { flex: var(--g, 1) 1 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: var(--c); transition: flex-grow .5s var(--spring), border-radius .4s var(--spring); }
 .tile .pic { flex: 1; min-height: 0; width: 100%; overflow: hidden; }
@@ -95,6 +100,8 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .end { background: var(--blue); padding: clamp(40px, 6vw, 80px) max(20px, calc(50vw - 640px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .end p { font: 900 clamp(2.5rem, 7.4vw, 6rem)/.92 var(--display); font-stretch: 84%; letter-spacing: -.02em; }
 
+.ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+
 .legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .legal a, .legal button { min-height: 44px; display: inline-flex; align-items: center; background: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .legal :focus-visible { outline-offset: 2px; }
@@ -108,12 +115,12 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .cookies button:hover { border-radius: 14px; }
 
 /* Groot bekijken */
-dialog { width: min(1080px, calc(100vw - 24px), calc((100dvh - 270px) * var(--ar, 1.78))); min-width: min(340px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 36px; background: var(--blue); color: #fff; overflow: auto; }
+dialog { width: min(1080px, calc(100vw - 24px), calc((100dvh - var(--rest, 310px)) * var(--ar, 1.78))); min-width: min(340px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 36px; background: var(--blue); color: #fff; overflow: auto; }
 dialog[open] { animation: pop .35s var(--spring); }
 dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #media { aspect-ratio: var(--ar, 1.78); background: var(--ink); }
 #media > * { object-fit: contain; }
-.staand #media { width: 100%; max-height: calc(100dvh - 310px); }  /* houdt de tekst in beeld */
+.staand #media { width: 100%; max-height: calc(100dvh - 440px); }  /* houdt de tekst in beeld */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 20px 22px 24px; }
 .about h3 { font: 900 1.7rem/1.02 var(--display); font-stretch: 84%; letter-spacing: -.02em; margin-top: 4px; }
 .about > div { display: contents; }
@@ -122,6 +129,12 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { grid-area: 1 / 2 / 3 / 3; }
 .about p { grid-column: 1 / -1; max-width: 72ch; margin-top: 8px; }
 .about a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+#dFeiten { grid-column: 1 / -1; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; max-width: 72ch; margin: 12px 0 0; }
+#dFeiten:empty { display: none; }
+#dFeiten dt { font-weight: 800; color: var(--pink); }
+#dFeiten dd { margin: 0; }
+#deel { grid-column: 1 / -1; justify-self: start; min-height: 44px; margin-top: 6px; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+#deel:focus-visible { outline-offset: 2px; }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
@@ -149,7 +162,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 @media (hover: hover) and (min-width: 701px) { .ai .row .tile:hover { flex-grow: 1; } }
 @media (max-width: 700px) {
   .name-s { font-size: 15cqw; }
-  .cta { width: 100%; }
+  .cta, .ctas { width: 100%; }
   .tile.port .pic { aspect-ratio: 9 / 16; }
   .ai .tile { flex-basis: 100%; }
   main { padding: 16px 8px; }
@@ -177,14 +190,14 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 <header class="top">
   <div class="say">
       <h1 class="name" aria-label="Marco Gamers"><span class="name-s" aria-hidden="true">Marco</span><span class="name-l" aria-hidden="true"><i>G</i><i>a</i><i>m</i><i>e</i><i>r</i><i>s</i></span></h1>
-    <div class="under"><p class="role">Integrated Media Comms</p>
-    <a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="under"><p class="role">Strategy Consultant &amp; Media Lead<span>Ik breng strategie, media en commercie samen. Ruim zes jaar bij bureaus, ruim zes jaar als opdrachtgever.</span></p>
+    <div class="ctas"><a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cta cta-2" href="cv/cv-marco-gamers.pdf" download>Download cv</a></div></div>
   </div>
 </header>
 <main>
   <div id="work" class="stack"></div>
   <section class="client ai" style="--c:#2b36ff">
-    <h2><span>AI-projecten</span></h2>
+    <h2><span>AI-projecten</span><small>Zelf gebouwd met AI, van idee tot werkende app</small></h2>
     <div class="row">
       <a class="tile" style="--f:#dfe2ff" href="https://marcogamers.nl/meetinthemiddle/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/mitm-start.webp" loading="lazy" alt="Startscherm: Spreek af in het midden"><img src="apps/mitm-result.webp" loading="lazy" alt="Uitkomst: Lelystad ligt in het midden tussen Groningen en Rotterdam"></span>
@@ -203,14 +216,14 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 </main>
 <footer class="end">
   <p>Zullen we<br>afspreken?</p>
-  <a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">Stuur een bericht</a>
+  <div class="ctas"><a class="cta" href="mailto:marco.gamers@gmail.com">Mail mij</a><a class="cta" href="https://www.linkedin.com/in/marcogamers" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cta cta-2" href="cv/cv-marco-gamers.pdf" download>Download cv</a></div>
   <div class="legal"><a href="cookies.html">Privacy en cookies</a><button type="button" id="cookieWijzig">Cookiekeuze wijzigen</button></div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dName">
   <div id="media"></div>
   <div class="about">
-    <div><span id="dBrand"></span><h3 id="dName"></h3><p id="dText"></p><p id="dLink" hidden><a target="_blank" rel="noopener noreferrer">Volledige case</a></p></div>
+    <div><span id="dBrand"></span><h3 id="dName"></h3><p id="dText"></p><dl id="dFeiten"></dl><p id="dLink" hidden><a target="_blank" rel="noopener noreferrer">Volledige case</a></p><button id="deel" type="button">Deel deze case</button></div>
     <button id="close" type="button">Sluiten</button>
   </div>
 </dialog>
@@ -219,37 +232,48 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 <script>
 {
   // v = video, p = foto (alt = wat erop staat, voor schermlezers), ar = beeldverhouding, g = breedte in de rij
+  // rol = 'Mijn rol' bij elke case van dat merk, feiten = overige regels in het venster, bron = [naam, link] bij het resultaat, uit: true = verborgen
   const clients = [
-    { name: 'KNHB', via: 'via iO', c: '#d63a0f', rows: [
+    { name: 'KNHB', via: 'Interim Digital Marketing Manager via iO, 2025–2026', rol: 'Verantwoordelijk voor campagnes en paid media, CRM en data', c: '#d63a0f', rows: [
       { h: 'clamp(400px, 50vw, 650px)', items: [
-        { v: 'KNHB-Bender', brand: 'Bender × KNHB', name: 'Hockey is niet voor kakkers', award: 'Grand Prix Content, Goud', g: 1.9, cls: 'pick wide', link: 'https://megawatt.agency/nl/work/knhb/', text: 'In aanloop naar het WK Hockey 2026 trok Het Commentaarhokkie, een omgebouwde caravan, door het land. Daarin nam YouTuber Bender vooroordelen over hockey onder de loep, voor jongeren die hockey nog niet bovenaan hun lijstje hebben staan. Een longform video op zijn kanaal, aangevuld met snippets via Bender en hockey.nl.' },
-        { p: 'knhb-worldcup-dooh', alt: 'Digitaal reclamescherm langs de snelweg: WK Hockey gewoon in Amsterdam, koop tickets', brand: 'KNHB', name: 'FIH Hockey World Cup 2026', ar: 1.458, pos: '42% top', cls: 'wide', text: 'DOOH-campagne voor het WK Hockey 2026 in Amsterdam. Massacommunicatie langs de A2/A10.' } ] },
+        { v: 'KNHB-Bender', brand: 'Bender × KNHB', name: 'Hockey is niet voor kakkers', award: 'Goud, Grand Prix Content Marketing 2026', g: 1.9, cls: 'pick wide', link: 'https://megawatt.agency/nl/work/knhb/', text: 'Het Commentaarhokkie, een omgebouwde caravan, trok in aanloop naar het WK Hockey 2026 door het land. Daarin nam YouTuber Bender vooroordelen over hockey onder de loep.',
+          feiten: {
+            Vraagstuk: 'Hockey aantrekkelijker maken voor jongeren in aanloop naar het WK in eigen land.',
+            Inzicht: 'Veel mensen vinden hockey elitair, duur en iets voor kakkers. Dat imago remt de groei van de sport.',
+            Keuze: 'Het vooroordeel niet tegenspreken, maar er met zelfspot induiken. Met Bender, die de jongeren bereikt die de bond zelf het moeilijkst bereikt.',
+            Kanalen: 'Longform video op YouTube, snippets via Bender en hockey.nl, caravan op locatie',
+            Resultaat: 'Ruim 1 miljoen weergaven binnen een week',
+            Bureau: 'Megawatt' },
+          bron: ['Marketing Report', 'https://marketingreport.nl/megawatt-het-commentaarhokkie'] },
+        { p: 'knhb-worldcup-dooh', alt: 'Digitaal reclamescherm langs de snelweg: WK Hockey gewoon in Amsterdam, koop tickets', brand: 'KNHB', name: 'FIH Hockey World Cup 2026', ar: 1.458, pos: '42% top', cls: 'wide', text: 'DOOH-campagne voor het WK Hockey 2026 in Amsterdam. Massacommunicatie langs de A2/A10.', feiten: { Kanalen: 'DOOH langs de A2 en A10', Resultaat: 'Het WK raakte uitverkocht' } } ] },
       { h: 'clamp(480px, 64vw, 800px)', items: [
-        { v: 'KNHB-GemGuards', brand: 'Rabobank × KNHB', name: 'Gem Guards', ar: .5625, cls: 'port', text: 'Sieraden zijn verboden op het hockeyveld, een bitje niet. Daarom maakten Rabobank en de KNHB bitjes met tooth gems, waarmee Frédérique Matla en Terrance Pieters op het WK 2026 toch hun eigen stijl lieten zien.' },
-        { v: 'KNHB-Turfy', brand: 'KNHB', name: 'Turfy Gang', sub: true, ar: .5625, cls: 'port', text: 'Turfy Gang maakte van hun hit Sexy Ladies een WK-versie voor de Oranje Dames: Hockey Ladies. Tijdens het WK 2026 klonk het nummer in het Wagener Stadion als Nederland scoorde.' },
-        { p: 'knhb-hgc', alt: 'Twee lachende kinderen met hockeysticks en bitjes: Lekker buiten spelen op de hockeyclub, vraag proeftraining aan', brand: 'KNHB × HGC', name: 'Lekker buiten spelen', ar: .5625, cls: 'tall', text: 'Ledenwervingscampagne voor de hockeyclub. Lokaal geactiveerd in samenwerking met HGC.' } ] } ] },
-    { name: 'CUPRA', via: 'voor Pon', c: '#00738a', rows: [
+        { v: 'KNHB-GemGuards', brand: 'Rabobank × KNHB', name: 'Gem Guards', ar: .5625, cls: 'port', text: 'Sieraden zijn verboden op het hockeyveld, een bitje niet. Daarom maakten Rabobank en de KNHB bitjes met tooth gems, waarmee Frédérique Matla en Terrance Pieters op het WK 2026 toch hun eigen stijl lieten zien.', feiten: { Kanalen: 'Sponsoring, productactivatie' } },
+        { v: 'KNHB-Turfy', brand: 'KNHB', name: 'Turfy Gang', sub: true, ar: .5625, cls: 'port', text: 'Turfy Gang maakte van hun hit Sexy Ladies een WK-versie voor de Oranje Dames: Hockey Ladies. Tijdens het WK 2026 klonk het nummer in het Wagener Stadion als Nederland scoorde.', feiten: { Kanalen: 'Muziek, stadion' } },
+        { p: 'knhb-hgc', alt: 'Twee lachende kinderen met hockeysticks en bitjes: Lekker buiten spelen op de hockeyclub, vraag proeftraining aan', brand: 'KNHB × HGC', name: 'Lekker buiten spelen', ar: .5625, cls: 'tall', text: 'Ledenwervingscampagne voor de hockeyclub. Lokaal geactiveerd in samenwerking met HGC.', feiten: { Kanalen: 'Lokale activatie met de club' } } ] } ] },
+    { name: 'CUPRA', via: 'Digital Media Manager bij Pon, 2023–2024', rol: 'Verantwoordelijk voor kanaalstrategie en digitale mediaplanning in Nederland', c: '#00738a', rows: [
       { items: [
         { v: 'CupraBorn', brand: 'CUPRA', name: 'Born', ar: 2.712, g: 1.5, cls: 'wide', text: 'Brand film voor de CUPRA Born. Sportieve elektrische rebellie in beeld gebracht.' },
-        { v: 'CupraWPT', brand: 'CUPRA', name: 'World Padel Tour', cls: 'wide', text: 'CUPRA als hoofdsponsor van de World Padel Tour. Sport, snelheid en lifestyle in één campagne.' } ] } ] },
-    { name: 'Stoov', c: '#b5179e', rows: [
+        { v: 'CupraWPT', brand: 'CUPRA', name: 'World Padel Tour', cls: 'wide', text: 'CUPRA als hoofdsponsor van de World Padel Tour. Sport, snelheid en lifestyle in één campagne.', feiten: { Kanalen: 'Sponsoring' } } ] } ] },
+    { name: 'Stoov', via: 'Head of Growth en MT-lid, 2022–2023', rol: 'Verantwoordelijk voor groeistrategie, merkcommunicatie en media', c: '#b5179e', rows: [
       { h: 'clamp(340px, 46vw, 600px)', items: [
-        { v: 'Stoov-Koukleum', brand: 'Stoov', name: 'Koukleum', cls: 'wide', text: 'TVC-campagne voor warmtekussens. Een huiselijke koukleum-strijd in beeld gebracht.' } ] } ] },
-    { name: 'Sonos', c: '#6a35d9', rows: [
+        { v: 'Stoov-Koukleum', brand: 'Stoov', name: 'Koukleum', cls: 'wide', text: 'TVC-campagne voor warmtekussens. Een huiselijke koukleum-strijd in beeld gebracht.', feiten: { Kanalen: 'Tv', Resultaat: '150% omzetgroei voor Stoov in mijn periode' } } ] } ] },
+    { name: 'Sonos', via: 'Global Digital Media Manager, 2019–2022', rol: 'Wereldwijd verantwoordelijk voor digitale mediastrategie en campagnes, en aansturing van het mediabureau', c: '#6a35d9', rows: [
       { items: [
-        { v: 'Sonos-Behind', brand: 'Sonos & LFC', name: 'Off the Pitch', g: 1.3, cls: 'wide', text: 'Activatiefilm waarin Liverpool FC-talent het podium krijgt buiten het stadion. Sonos brengt het verhaal van spelers dichter bij de fans.' },
-        { v: 'Sonos-EveryAngle', brand: 'Sonos & LFC', name: 'Every Angle', pos: 'left center', g: 1.1, text: 'Sonos presenteert elke wedstrijd vanuit een nieuw perspectief. Een format waarin geluid, sport en technologie samenkomen.' },
-        { p: 'sonos-anfield', alt: 'Avondwedstrijd in een vol Anfield, met Sonos op de LED-boarding langs het veld', brand: 'Sonos & LFC', name: 'Matchday', ar: 1.333, text: 'LED-boarding take-over bij Anfield. Sonos zichtbaar voor miljoenen fans tijdens elke thuiswedstrijd.' } ] },
+        { v: 'Sonos-Behind', brand: 'Sonos & LFC', name: 'Off the Pitch', g: 1.3, cls: 'wide', text: 'Activatiefilm waarin Liverpool FC-talent het podium krijgt buiten het stadion. Sonos brengt het verhaal van spelers dichter bij de fans.', feiten: { Kanalen: 'Online video, sponsoring' } },
+        { v: 'Sonos-EveryAngle', brand: 'Sonos & LFC', name: 'Every Angle', pos: 'left center', g: 1.1, text: 'Sonos presenteert elke wedstrijd vanuit een nieuw perspectief. Een format waarin geluid, sport en technologie samenkomen.', feiten: { Kanalen: 'Videoformat, sponsoring' } },
+        { p: 'sonos-anfield', alt: 'Avondwedstrijd in een vol Anfield, met Sonos op de LED-boarding langs het veld', brand: 'Sonos & LFC', name: 'Matchday', ar: 1.333, text: 'LED-boarding take-over bij Anfield. Sonos zichtbaar voor miljoenen fans tijdens elke thuiswedstrijd.', feiten: { Kanalen: 'LED-boarding in het stadion' } } ] },
       { items: [
-        { p: 'sonos-berlin', alt: 'Perron van Rosenthaler Platz in Berlijn met een rij Sonos-posters: Großartiger Sound. Wie du willst.', brand: 'Sonos', name: 'Brilliant Sound in Berlin', text: 'Volledige metrostation take-over in Berlijn. Pendelaars worden onderdeel van een Sonos-omgeving.' },
-        { p: 'sonos-soundpauli', alt: 'Dok in de haven van Hamburg met een groot Sonos-doek: Willkommen auf Sound Pauli', brand: 'Sonos', name: 'Sound Pauli, Hamburg', ar: 1.536, text: 'Brand take-over van een drijvend dok in Hamburg: Willkommen auf Sound Pauli.' },
+        { p: 'sonos-brilliant-2', alt: 'Muur in de stad vol Sonos-posters met Brilliant sound your way', brand: 'Sonos', name: 'Brilliant Sound, OOH', ar: 1.5, text: 'OOH activatie van Brilliant Sound in stedelijke setting.', feiten: { Kanalen: 'OOH', Resultaat: '+82% geholpen naamsbekendheid door OOH in de VS' }, bron: ['World Media Group', 'https://world-media-group.com/case-study/brilliant-sound-at-intersections-of-culture-and-cool-case-study-2020/'] },
+        { p: 'sonos-soundpauli', alt: 'Dok in de haven van Hamburg met een groot Sonos-doek: Willkommen auf Sound Pauli', brand: 'Sonos', name: 'Sound Pauli, Hamburg', ar: 1.536, text: 'Brand take-over van een drijvend dok in Hamburg: Willkommen auf Sound Pauli.', feiten: { Kanalen: 'OOH, haven' } },
         { v: 'Sonos-BrilliantSound', brand: 'Sonos', name: 'Brilliant Sound', g: 1.3, cls: 'wide', text: 'Cinematische campagnefilm die de Sonos-belofte tot leven brengt: brilliant sound, your way.' } ] },
       { h: 'clamp(230px, 23vw, 310px)', items: [
-        { v: 'Sonos-NasdaqBell', brand: 'Sonos', name: 'Nasdaq Bell', text: 'Sonos viert zijn Nasdaq-notering met een wereldwijde Times Square-take-over.' },
-        { p: 'sonos-brilliant-2', alt: 'Muur in de stad vol Sonos-posters met Brilliant sound your way', brand: 'Sonos', name: 'Brilliant Sound, OOH', ar: 1.5, text: 'OOH activatie van Brilliant Sound in stedelijke setting.' },
-        { p: 'sonos-brilliant-1', alt: 'Uitgevouwen drukwerk met acht Sonos-uitingen, waaronder Brilliant sound your way', brand: 'Sonos', name: 'Brilliant Sound, visuals', text: 'Productfotografie en visuele campagne-uitingen voor de Brilliant Sound-line-up.' },
-        { v: 'YuleLog', brand: 'Sonos', name: 'Yule Log', text: 'Holiday content: de Best Sounding Yule Log Ever. Sonos pakt het seizoensritueel op met audio first.' } ] } ] },
+        { uit: true, v: 'Sonos-NasdaqBell', brand: 'Sonos', name: 'Nasdaq Bell', text: 'Sonos viert zijn Nasdaq-notering met een wereldwijde Times Square-take-over.' },
+        { uit: true, p: 'sonos-berlin', alt: 'Perron van Rosenthaler Platz in Berlijn met een rij Sonos-posters: Großartiger Sound. Wie du willst.', brand: 'Sonos', name: 'Brilliant Sound in Berlin', text: 'Volledige metrostation take-over in Berlijn. Pendelaars worden onderdeel van een Sonos-omgeving.', feiten: { Kanalen: 'OOH, metrostation' } },
+        { uit: true, p: 'sonos-brilliant-1', alt: 'Uitgevouwen drukwerk met acht Sonos-uitingen, waaronder Brilliant sound your way', brand: 'Sonos', name: 'Brilliant Sound, visuals', text: 'Productfotografie en visuele campagne-uitingen voor de Brilliant Sound-line-up.' },
+        { uit: true, v: 'YuleLog', brand: 'Sonos', name: 'Yule Log', text: 'Holiday content: de Best Sounding Yule Log Ever. Sonos pakt het seizoensritueel op met audio first.' } ] } ] },
   ];
+
+  clients.forEach(k => { k.rows.forEach(r => { r.items = r.items.filter(x => !x.uit); r.items.forEach(x => { x.feiten = { 'Mijn rol': k.rol, ...x.feiten }; }); }); k.rows = k.rows.filter(r => r.items.length); });
 
   const $ = id => document.getElementById(id);
   const all = [];
@@ -294,11 +318,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
   // Sommige iOS-browsers openen een film vanzelf schermvullend: meteen sluiten
   vids.forEach(v => v.addEventListener('webkitbeginfullscreen', () => v.webkitExitFullscreen?.()));
 
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-i]');
-    if (!b) return;
-    const x = all[b.dataset.i], d = $('dlg');
+  // Elke case heeft een eigen link, zoals /#gem-guards; de terugknop sluit het venster
+  const slug = x => x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const uitLink = () => all.find(x => '#' + slug(x) === location.hash);
+  const toon = x => {
+    const d = $('dlg');
     d.style.setProperty('--ar', x.ar || 1.778);
+    d.style.setProperty('--rest', Object.keys(x.feiten || {}).length > 3 ? '530px' : '340px'); // ruimte voor de tekst
     d.classList.toggle('staand', x.ar < 1);
     $('media').innerHTML = pic(x, true);
     const v = $('media').querySelector('video');
@@ -319,19 +345,58 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     $('dText').hidden = !x.text;
     $('dLink').hidden = !x.link;
     if (x.link) $('dLink').firstChild.href = x.link;
+    $('dFeiten').replaceChildren(...Object.entries(x.feiten || {}).flatMap(([k, v]) => {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v;
+      if (k === 'Resultaat' && x.bron) {
+        const a = Object.assign(document.createElement('a'), { href: x.bron[1], target: '_blank', rel: 'noopener noreferrer', textContent: x.bron[0] });
+        dd.append(' (bron: ', a, ')');
+      }
+      return [dt, dd];
+    }));
+    $('deel').textContent = 'Deel deze case';
     vids.forEach(o => o.pause());
-    d.showModal();
+    if (!d.open) d.showModal();
+    d.scrollTop = 0;
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    history.pushState({ case: true }, '', '#' + slug(all[b.dataset.i]));
+    toon(all[b.dataset.i]);
   });
+  const volgLink = () => {
+    const x = uitLink();
+    if (x) toon(x); else if ($('dlg').open) $('dlg').close();
+  };
+  addEventListener('popstate', volgLink);
+  if (uitLink()) {
+    document.querySelector(`[data-i="${all.indexOf(uitLink())}"]`).scrollIntoView({ block: 'center' });
+    volgLink();
+  }
+  $('deel').onclick = async () => {
+    const url = location.href;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: $('dName').textContent, url });
+      else { await navigator.clipboard.writeText(url); $('deel').textContent = 'Link gekopieerd'; }
+    } catch (e) { if (e.name !== 'AbortError') prompt('Kopieer de link', url); }
+  };
   // Metingen, zie meten.js
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a) return;
     if (a.hostname.endsWith('linkedin.com')) window.meet?.('linkedin_click', { link_location: a.closest('header') ? 'boven' : 'onder' });
+    // cv_download staat niet in de trigger van GTM en gaat daarom rechtstreeks naar GA4
+    else if (a.hasAttribute('download')) window.meet?.('cv_download', { link_location: a.closest('header') ? 'boven' : 'onder' }, true);
     else if (a.matches('.ai .tile')) window.meet?.('app_click', { app_name: a.querySelector('b').textContent });
   });
   $('close').onclick = () => $('dlg').close();
   $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
-  $('dlg').onclose = () => { $('media').replaceChildren(); seen.forEach(play); };
+  $('dlg').onclose = () => {
+    $('media').replaceChildren(); seen.forEach(play);
+    if (!uitLink()) return; // gesloten met de terugknop
+    if (history.state?.case) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+  };
 }
 </script>
 </body>

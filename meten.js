@@ -3,7 +3,7 @@
 // Gebruik: <script src="/meten.js" data-gtm="GTM-…" data-ga="G-…" data-app="naam" data-vraag="…" data-direct></script>
 //   data-app     eigen cookiekeuze per app (leeg = showreel)
 //   data-vraag   tekst in de banner, als de pagina zelf geen #cookies heeft
-//   data-direct  events gaan rechtstreeks naar GA4, zonder eigen tag in GTM
+//   data-direct  events gaan rechtstreeks naar GA4, zonder eigen tag in GTM (per event: meet(naam, data, true))
 {
   const { gtm: GTM, ga = '', app = '', vraag = '', direct } = document.currentScript.dataset;
   const PRE = 'mg-cookiekeuze', KEY = PRE + (app && '-' + app), GELDIG = 365 * 864e5;
@@ -60,11 +60,11 @@
   // GTM onthoudt waarden: maak ze leeg, anders krijgt een LinkedIn-klik de titel van de vorige video mee
   // Vóór de keuze blijft een event alleen in het geheugen; bij Weigeren of weggaan is het weg
   let vorige = {}, wacht = [];
-  window.meet = (event, data = {}) => {
-    if (!actief) { if (!keuze && wacht.length < 20) wacht.push([event, data]); return; }
+  window.meet = (event, data = {}, los = direct !== undefined) => {
+    if (!actief) { if (!keuze && wacht.length < 20) wacht.push([event, data, los]); return; }
     dataLayer.push({ event, ...vorige, ...data });
     vorige = { ...vorige, ...Object.fromEntries(Object.keys(data).map(k => [k, undefined])) };
-    if (direct !== undefined) gtag('event', event, data);
+    if (los) gtag('event', event, data);
   };
 
   // _ga wordt gedeeld door alle onderdelen: die blijft zolang een ander onderdeel nog akkoord heeft
