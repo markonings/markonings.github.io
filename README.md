@@ -8,7 +8,8 @@ Statische site op GitHub Pages (custom domain via `CNAME`).
   - Meet in the Middle `GTM-M2PXWM6B` / `G-BCLNN8EEYC` en Yoto `GTM-N4Q84LQH` / `G-96XYCEPVFV`: events gaan rechtstreeks naar GA4 (`data-direct`)
   - allergenenscanner `GTM-TDCP7X9Q` / `G-5G71NJF93Y`: ook rechtstreeks, en bewust alleen dát een onderdeel is gebruikt. Nooit allergieën, producten of uitslagen, geen "Verbeterde meting" in GA4 en geen pixels
 - `/cookies.html` – uitleg voor bezoekers. Pas die aan als er iets verandert aan wat je meet, en vóór je een marketingpixel plaatst.
-- `/mkwp/` – Marco Keyword Planner (incl. privacy policy)
+- `/mkwp/` – Marco Keyword Planner, staat in eigen repo [markonings/mkwp](https://github.com/markonings/mkwp) (project site op hetzelfde domein)
+- `privacy.html` – doorverwijzing van de oude privacy-URL naar `/mkwp/privacy.html`
 
 Lokaal bekijken:
 
