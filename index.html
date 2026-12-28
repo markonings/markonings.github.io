@@ -138,12 +138,15 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
+/* Vier apps: naast elkaar als de langste naam past, anders twee aan twee */
+@media (min-width: 1251px) { .ai .app b { font-size: 1.42rem; } .ai .app { gap: 10px; } }
+@media (min-width: 1001px) and (max-width: 1250px) { .ai .row { flex-wrap: wrap; } .ai .tile { flex-basis: calc(50% - 2px); } }
 @media (min-width: 701px) and (max-width: 1000px) {
   .ai .row { flex-wrap: wrap; }
   .ai .tile { flex-basis: calc(50% - 2px); }
-  .ai .tile:nth-child(3) { flex-direction: row; flex-basis: 100%; }
-  .ai .tile:nth-child(3) .pic { width: 50%; }
-  .ai .tile:nth-child(3) .cap { align-self: center; }
+  .ai .tile:nth-child(3):last-child { flex-direction: row; flex-basis: 100%; }
+  .ai .tile:nth-child(3):last-child .pic { width: 50%; }
+  .ai .tile:nth-child(3):last-child .cap { align-self: center; }
 }
 /* Tablet: titels mogen afbreken, de beelden in een rij blijven even hoog */
 @media (min-width: 701px) and (max-width: 1000px) {
@@ -210,6 +213,10 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
       <a class="tile" style="--f:#ff9d70" href="https://marcogamers.nl/yoto-labels/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/yoto-start.webp" loading="lazy" alt="Startscherm: Print je eigen Yoto labels"><img src="apps/yoto-vel.webp" loading="lazy" alt="Voorbeeld van een stickervel met negen labels"></span>
         <span class="cap"><span class="app"><img src="apps/yoto-logo.svg" alt=""><b>Yoto Label Maker</b></span><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
+      </a>
+      <a class="tile" style="--f:#8fe0bd" href="https://marcogamers.nl/boodschappen/" target="_blank" rel="noopener">
+        <span class="pic"><img src="apps/boodschappen-start.webp" loading="lazy" alt="Startscherm: Boodschappen doe je samen"><img src="apps/boodschappen-lijst.webp" loading="lazy" alt="Gedeelde lijst, gesorteerd op afdeling"></span>
+        <span class="cap"><span class="app"><img src="apps/boodschappen-logo.svg" alt=""><b>Samen boodschappen</b></span><small>Eén lijst voor het hele huis. Is iets op, scan de streepjescode en het staat erop.</small><u>Open de app</u></span>
       </a>
     </div>
   </section>
