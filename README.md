@@ -9,7 +9,7 @@ Statische site op GitHub Pages (custom domain via `CNAME`).
   - allergenenscanner `GTM-TDCP7X9Q` / `G-5G71NJF93Y`: ook rechtstreeks, en bewust alleen dát een onderdeel is gebruikt. Nooit allergieën, producten of uitslagen, geen "Verbeterde meting" in GA4 en geen pixels
   - Samen boodschappen (`G-M88HTSYWVL`, zonder container) draait op Fly.io met een eigen variant van dit bestand, omdat de link van een lijst geheim is. Zie de README van `markonings/boodschappen`
 - `/boodschappen/` – doorverwijzing naar die app, zodat showreel en cv een vast adres hebben
-- `/cookies.html` – uitleg voor bezoekers. Pas die aan als er iets verandert aan wat je meet, en vóór je een marketingpixel plaatst.
+- `/cookies.html` – uitleg voor bezoekers, in het Engels op `/cookies-en.html` (de Yoto-app linkt daarnaar in het Engels). Houd beide gelijk. Pas die aan als er iets verandert aan wat je meet, en vóór je een marketingpixel plaatst.
 - `/cv/` – `cv-marco-gamers.pdf` (download op de showreel) en de bron `cv.html`. Pas de bron aan en print hem via Chrome als pdf: A4, geen marges, achtergrond aan. Zet geen telefoonnummer of adres in dit bestand, het is openbaar.
 - `/mkwp/` – Marco Keyword Planner (incl. privacy policy)
 
