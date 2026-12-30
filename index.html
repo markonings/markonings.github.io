@@ -138,15 +138,14 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
-/* Vier apps: naast elkaar als de langste naam past, anders twee aan twee */
-@media (min-width: 1251px) { .ai .app b { font-size: 1.42rem; } .ai .app { gap: 10px; } }
-@media (min-width: 1001px) and (max-width: 1250px) { .ai .row { flex-wrap: wrap; } .ai .tile { flex-basis: calc(50% - 2px); } }
+/* Vijf apps: drie boven, twee onder. Op tablet twee aan twee, met een laatste losse tegel over de hele breedte */
+@media (min-width: 1001px) { .ai .row { flex-wrap: wrap; } .ai .tile { flex-basis: calc(33.333% - 3px); } }
 @media (min-width: 701px) and (max-width: 1000px) {
   .ai .row { flex-wrap: wrap; }
   .ai .tile { flex-basis: calc(50% - 2px); }
-  .ai .tile:nth-child(3):last-child { flex-direction: row; flex-basis: 100%; }
-  .ai .tile:nth-child(3):last-child .pic { width: 50%; }
-  .ai .tile:nth-child(3):last-child .cap { align-self: center; }
+  .ai .tile:nth-child(odd):last-child { flex-direction: row; flex-basis: 100%; }
+  .ai .tile:nth-child(odd):last-child .pic { width: 50%; }
+  .ai .tile:nth-child(odd):last-child .cap { align-self: center; }
 }
 /* Tablet: titels mogen afbreken, de beelden in een rij blijven even hoog */
 @media (min-width: 701px) and (max-width: 1000px) {
@@ -217,6 +216,10 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
       <a class="tile" style="--f:#8fe0bd" href="https://boodschappen.marcogamers.nl/" target="_blank" rel="noopener">
         <span class="pic"><img src="apps/boodschappen-start.webp" loading="lazy" alt="Startscherm: Boodschappen doe je samen"><img src="apps/boodschappen-lijst.webp" loading="lazy" alt="Gedeelde lijst, gesorteerd op afdeling"></span>
         <span class="cap"><span class="app"><img src="apps/boodschappen-logo.svg" alt=""><b>Samen boodschappen</b></span><small>Eén lijst voor het hele huis. Is iets op, scan de streepjescode en het staat erop.</small><u>Open de app</u></span>
+      </a>
+      <a class="tile" style="--f:#ffc4cf" href="https://marcogamers.nl/wijn/" target="_blank" rel="noopener">
+        <span class="pic"><img src="apps/wijn-start.webp" loading="lazy" alt="Startscherm: Jij kookt, wij kiezen de wijn"><img src="apps/wijn-advies.webp" loading="lazy" alt="Wijnadvies bij boerenkool met worst"></span>
+        <span class="cap"><span class="app"><img src="apps/wijn-logo.svg" alt=""><b>Wijn bij je eten</b></span><small>Typ een gerecht of plak een recept en zie welke supermarktwijn erbij past, met prijs en winkel.</small><u>Open de app</u></span>
       </a>
     </div>
   </section>

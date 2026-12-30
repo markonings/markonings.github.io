@@ -19,7 +19,7 @@ a { color: inherit; text-decoration: none; }
 
 .page > * { flex: none; }
 .page:last-child { break-after: auto; }
-.page + .page { padding-top: 9mm; }
+.page + .page { gap: 3.6mm; padding-top: 7mm; }
 
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin: 0 -11mm; padding: 8mm 16mm 6mm; background: var(--blue); color: #fff; }
 h1 { font: 900 26pt/1 var(--display); font-stretch: 88%; letter-spacing: -.02em; }
@@ -38,13 +38,13 @@ h2 em { font-style: normal; color: var(--blue); }
 .four { grid-template-columns: 1fr 1fr; }
 .four b, .three b { display: block; margin-bottom: .6mm; font-size: 10.5pt; font-weight: 800; }
 .three { grid-template-columns: repeat(3, 1fr); }
-.tot-slot { grid-template-columns: 1fr 1.35fr 1fr; }
+.tot-slot { grid-template-columns: 1fr 1.42fr 1.12fr; }
 .kan { display: grid; grid-template-columns: 32mm 1fr; gap: .8mm 3mm; }
 .kan dt { font-weight: 800; }
 /* Slotblok: vol blauw tot aan de rand, net als de kop van vel 1 */
-.page > .ai { margin: auto -11mm -11mm; padding: 6mm 16mm 13mm; background: var(--blue); color: #fff; }
+.page > .ai { margin: auto -11mm -11mm; padding: 5mm 16mm 12mm; background: var(--blue); color: #fff; }
 .ai h2 em { color: var(--pink); }
-.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 8mm; margin-top: 3mm; }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; margin-top: 3mm; }
 .apps a { display: flex; align-items: center; gap: 3mm; line-height: 1.32; }
 .apps img { flex: none; width: 9mm; height: 9mm; border-radius: 2.5mm; box-shadow: 0 0 0 .5mm #fff; }
 .apps b { display: block; margin-bottom: 0; font-size: 10.5pt; font-weight: 800; }
@@ -182,6 +182,7 @@ h2 em { font-style: normal; color: var(--blue); }
       <a href="https://marcogamers.nl/allergenen-scanner/"><img src="../apps/scan-logo.svg" alt=""><span><b>Allergenenscanner</b>Laat zien welke allergenen erin kunnen zitten.</span></a>
       <a href="https://marcogamers.nl/yoto-labels/"><img src="../apps/yoto-logo.svg" alt=""><span><b>Yoto Label Maker</b>Maakt een stickervel van je eigen afbeeldingen.</span></a>
       <a href="https://boodschappen.marcogamers.nl/"><img src="../apps/boodschappen-logo.svg" alt=""><span><b>Samen boodschappen</b>Zet met één scan op de lijst wat er op is.</span></a>
+      <a href="https://marcogamers.nl/wijn/"><img src="../apps/wijn-logo.svg" alt=""><span><b>Wijn bij je eten</b>Kiest een supermarktwijn bij je gerecht of recept.</span></a>
     </div>
   </div>
   <footer><span>Marco Gamers</span><a href="https://marcogamers.nl">marcogamers.nl</a><span>2 van 2</span></footer>

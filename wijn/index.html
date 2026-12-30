@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wijn bij je eten</title>
+<meta name="claude:search" content="Wijnadvies bij eten: typ een gerecht of plak een recept en krijg passende wijnen uit Nederlandse supermarkten, met score, prijs, winkel en uitleg. Filter op winkel, prijs en kleur. Blauw met lila en roze, grote letters. Ook wel wijn-spijswijzer of food pairing.">
+<meta name="description" content="Typ een gerecht of plak een recept en zie welke wijn erbij past.">
+<meta name="theme-color" content="#2b36ff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stijl/styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="kop mg-on-blue">
+  <div class="kop-in">
+    <div class="kop-tekst">
+      <h1 class="mg-heading">Jij kookt, wij kiezen de
+        <span class="mg-middle" role="img" aria-label="wijn"><i style="--w:62%">w</i><i style="--w:122%">i</i><i style="--w:122%">j</i><i style="--w:62%">n</i></span>
+      </h1>
+      <form id="vraag" novalidate>
+        <div class="rij" role="group" aria-label="Wat vul je in">
+          <button type="button" class="mg-tag is-active" data-modus="gerecht" aria-pressed="true">Naam van een gerecht</button>
+          <button type="button" class="mg-tag" data-modus="recept" aria-pressed="false">Heel recept</button>
+        </div>
+        <div class="mg-field" id="veld-gerecht">
+          <div class="mg-field-box"><label for="gerecht">Wat eet je?</label>
+            <input id="gerecht" autocomplete="off" enterkeyhint="search" placeholder="Bijvoorbeeld risotto met paddenstoelen"></div>
+          <p class="mg-field-note" id="fout-gerecht" role="alert" hidden></p>
+        </div>
+        <div class="mg-field" id="veld-recept" hidden>
+          <div class="mg-field-box"><label for="recept">Plak je recept, met de naam bovenaan</label>
+            <textarea id="recept" rows="8" placeholder="Romige vispan&#10;600 g kabeljauw&#10;200 ml room&#10;1 citroen"></textarea></div>
+          <p class="mg-field-note" id="fout-recept" role="alert" hidden></p>
+        </div>
+        <button class="mg-btn mg-btn--inverse mg-btn--lg mg-btn--full"><span>Zoek de wijn</span></button>
+      </form>
+      <div class="rij" id="voorbeelden" aria-label="Voorbeelden"></div>
+    </div>
+    <!-- Tafel met bord en glas; de wijn krijgt de kleur van het advies -->
+    <svg class="tafel" id="tafel" viewBox="0 0 560 620" aria-hidden="true">
+      <rect class="v-tafel" x="0" y="330" width="760" height="420" rx="64"/>
+      <circle class="v-bord" cx="190" cy="500" r="150"/>
+      <circle class="v-rand" cx="190" cy="500" r="106"/>
+      <path class="v-eten1" d="M110 500a80 80 0 0 1 160 0z"/>
+      <rect class="v-eten2" x="126" y="512" width="60" height="44" rx="14"/>
+      <circle class="v-eten3" cx="226" cy="536" r="24"/>
+      <rect class="v-glas" x="425" y="330" width="22" height="210"/>
+      <rect class="v-glas" x="366" y="528" width="140" height="28" rx="14"/>
+      <path class="v-glas" d="M326 60h220v170a110 110 0 0 1-220 0z"/>
+      <path class="v-wijn" d="M344 180h184v50a92 92 0 0 1-184 0z"/>
+      <g class="v-bel"><circle cx="400" cy="270" r="9"/><circle cx="452" cy="240" r="7"/><circle cx="478" cy="282" r="10"/><circle cx="420" cy="212" r="6"/></g>
+    </svg>
+  </div>
+</header>
+
+<main id="uitkomst" hidden>
+  <section class="gelezen mg-group" aria-labelledby="gelezen-kop">
+    <div class="vlak">
+      <h2 class="tussenkop" id="gelezen-kop">Dit proeven we in <span id="naam"></span></h2>
+      <p class="uitleg" id="gelezen-uitleg"></p>
+    </div>
+    <div class="vlak bijstel">
+      <div class="keuze"><label for="hoofd">Hoofdingrediënt</label><select id="hoofd"></select></div>
+      <div class="rij" id="kenmerken" role="group" aria-label="Kenmerken van het gerecht"></div>
+    </div>
+  </section>
+
+  <div id="advies">
+    <section class="advies" aria-labelledby="advies-kop">
+      <div>
+        <h2 class="mg-heading" id="advies-kop" tabindex="-1"></h2>
+        <ul class="mg-list mg-group" id="redenen"></ul>
+        <p class="ook" id="ook"></p>
+      </div>
+      <div id="beste" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="meer-kop">
+      <h2 class="mg-heading meer-kop" id="meer-kop">Waar en voor hoeveel</h2>
+      <div class="filters mg-group">
+        <div class="vlak"><h3>Winkel</h3><div class="rij" id="f-winkel" role="group" aria-label="Winkel"></div></div>
+        <div class="vlak twee">
+          <div><h3>Prijs per fles</h3><div class="rij" id="f-prijs" role="group" aria-label="Prijs per fles"></div></div>
+          <div><h3>Soort</h3><div class="rij" id="f-kleur" role="group" aria-label="Soort"></div></div>
+        </div>
+      </div>
+      <p class="melding" id="melding" role="status"></p>
+      <ol class="wijnen mg-group" id="lijst"></ol>
+    </section>
+  </div>
+</main>
+
+<footer class="voet">
+  <p>De scores, prijzen en winkels komen van <a class="mg-link" href="https://www.degrotehamersma.nl/wijn/">De Grote Hamersma</a>, opgehaald op <span id="datum"></span>. Hij geeft een 7 tot een 10, en een ster voor een uitzonderlijke prijs-kwaliteit. We namen de best scorende wijnen tot € 25 van tien winkels, <span id="aantal"></span> in totaal.</p>
+  <p>De combinatie met je gerecht is niet van Hamersma. Die berekenen we zelf uit druif, streek en kleur. Of een fles nog in het schap staat, weten we niet. Geen 18, geen alcohol.</p>
+  <p id="meetlinks" hidden><a class="mg-link" href="/cookies.html">Wat we meten</a>, <a class="mg-link" href="#cookiekeuze">cookiekeuze wijzigen</a></p>
+</footer>
+<script src="/meten.js" data-gtm="GTM-K4LCKZTG" data-ga="G-C524B5NJGS" data-app="wijn" data-direct data-vraag="Mag ik met Google Analytics meten hoe deze app wordt gebruikt? Daarvoor worden cookies geplaatst. Wat je eet en je recept stuur ik niet mee."></script>
+<script src="data/wijnen.js"></script>
+<script src="js/advies.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

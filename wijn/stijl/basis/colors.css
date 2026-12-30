@@ -1,0 +1,120 @@
+/* Marcogamers design: kleur.
+   Blauw is het merk. Roze is het zwaartepunt: het ene ding waar het om draait. Onderdelen zijn volle kleurvlakken.
+   Merkkleuren staan vast; vlakken en tekst wisselen mee met licht en donker.
+   Bron: style.css en PERSON_COLORS in src/core.js van de app. */
+
+:root {
+  /* Merk */
+  --mg-blue: #2b36ff;
+  --mg-blue-hover: #4a54ff;   /* ook: vlak op blauw */
+  --mg-blue-press: #1c26d9;
+  --mg-pink: #ffb0e0;         /* het zwaartepunt, één keer per beeld */
+  --mg-pink-hover: #ff94d5;
+  --mg-ink: #0b0d2e;          /* tekst; ook op roze, in beide modi */
+  --mg-white: #ffffff;
+
+  /* Neutralen */
+  --mg-ink-soft: #50547f;     /* tweede tekst */
+  --mg-ink-faint: #8a8eb8;    /* alleen uitgeschakeld of versiering: te licht voor leestekst */
+  --mg-lilac: #eceeff;        /* paginavlak */
+  --mg-lilac-2: #dfe2ff;      /* vlak op wit */
+  --mg-night: #1b1e4b;
+  --mg-night-2: #2a2e66;
+
+  /* Kleurvlakken voor onderdelen, personen of hoofdstukken: witte tekst, vaste volgorde, altijd met naam erbij */
+  --mg-block-1: #d63a0f;
+  --mg-block-2: #b5179e;
+  --mg-block-3: #0a7a50;
+  --mg-block-4: #8f5600;
+  --mg-block-5: #6a35d9;
+  --mg-block-6: #00738a;
+
+  --accent: var(--mg-blue);
+  --accent-contrast: var(--mg-white);
+  --surface-invert: var(--mg-blue);
+  --surface-ink: var(--mg-ink);
+  --surface-focus: var(--mg-pink);
+  --text-on-blue: var(--mg-white);
+  --text-on-dark: var(--mg-white);
+  --text-on-focus: var(--mg-ink);
+}
+
+/* Licht. Zet data-theme="light" vast voor alles wat geprint of gepresenteerd wordt. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --surface-page: #eceeff;
+  --surface-card: #ffffff;
+  --surface-card-2: #dfe2ff;
+  --text-primary: #0b0d2e;
+  --text-secondary: #50547f;
+  --text-accent: #2b36ff;
+  --selected: #0b0d2e;
+  --selected-text: #ffffff;
+  --selected-accent: #ffb0e0;
+  --selected-soft: #b4b8e6;
+  --chart-1: #2b36ff;
+  --chart-2: #d63a0f;
+  --chart-3: #0a7a50;
+  --chart-4: #b5179e;
+  --chart-rest: #b9beff;
+  --chart-on: #ffffff;
+  --good: #0a6b46;
+  --bad: #b8230a;
+  --bad-surface: #ffdcd3;
+  --border-hairline: rgba(11, 13, 46, .14);
+  --border-strong: rgba(11, 13, 46, .5);
+  --focus-ring: 3px solid #0b0d2e;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #0b0d2e;
+  --surface-card: #1b1e4b;
+  --surface-card-2: #2a2e66;
+  --text-primary: #f3f4ff;
+  --text-secondary: #b4b8e6;
+  --text-accent: #b9beff;
+  --selected: #ffffff;
+  --selected-text: #0b0d2e;
+  --selected-accent: #2b36ff;
+  --selected-soft: #50547f;
+  --chart-1: #7a84ff;
+  --chart-2: #e0592a;
+  --chart-3: #1d9a69;
+  --chart-4: #d24bb9;
+  --chart-rest: #50558f;
+  --chart-on: #0b0d2e;
+  --good: #6fe3b2;
+  --bad: #ffb3a1;
+  --bad-surface: #4d1a1f;
+  --border-hairline: rgba(243, 244, 255, .18);
+  --border-strong: rgba(243, 244, 255, .5);
+  --focus-ring: 3px solid #f3f4ff;
+}
+/* Zelfde waarden als hierboven: volgt het systeem als er geen data-theme staat. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface-page: #0b0d2e;
+    --surface-card: #1b1e4b;
+    --surface-card-2: #2a2e66;
+    --text-primary: #f3f4ff;
+    --text-secondary: #b4b8e6;
+    --text-accent: #b9beff;
+    --selected: #ffffff;
+    --selected-text: #0b0d2e;
+    --selected-accent: #2b36ff;
+    --selected-soft: #50547f;
+    --chart-1: #7a84ff;
+    --chart-2: #e0592a;
+    --chart-3: #1d9a69;
+    --chart-4: #d24bb9;
+    --chart-rest: #50558f;
+    --chart-on: #0b0d2e;
+    --good: #6fe3b2;
+    --bad: #ffb3a1;
+    --bad-surface: #4d1a1f;
+    --border-hairline: rgba(243, 244, 255, .18);
+    --border-strong: rgba(243, 244, 255, .5);
+    --focus-ring: 3px solid #f3f4ff;
+  }
+}
