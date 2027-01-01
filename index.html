@@ -84,18 +84,19 @@ main { gap: 28px; max-width: 1304px; margin: 0 auto; padding: 28px 12px; }
 .pick b { display: block; margin-top: 6px; font: 900 clamp(1.9rem, 3.7vw, 3.1rem)/.98 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
 .pick small { font-size: 1.02rem; font-weight: 700; }
 
-/* AI-projecten: twee schermen van de echte app, tegel opent de app */
-.ai .tile { color: #fff; text-decoration: none; }
-.ai .row { height: auto; }
-.ai .tile .pic { flex: none; aspect-ratio: 1.17; display: flex; justify-content: center; gap: 4%; padding: 6% 0 0; background: var(--f); }
-.ai .pic img { width: 43%; height: auto; align-self: flex-start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; }
-.ai .pic img + img { margin-top: 7%; }
-.ai .tile .cap { flex: 1; padding: 20px 22px 24px; white-space: normal; }
-.app { display: flex; align-items: center; gap: 14px; }
-.app img { flex: none; width: 60px; height: 60px; border-radius: 17px; box-shadow: 0 0 0 3px #fff; }
-.ai b { display: block; font: 900 clamp(1.6rem, 2.5vw, 2.1rem)/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
-.ai small { margin-top: 14px; font-size: 1.02rem; max-width: 46ch; line-height: 1.35; }
-.ai u { display: inline-block; margin-top: 12px; font-size: 1.02rem; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+/* AI-projecten: compact, per app één scherm met de tekst ernaast. De tegel opent de app */
+.ai .row { display: grid; grid-template-columns: repeat(3, 1fr); height: auto; }
+.ai .tile { flex-direction: row; color: #fff; text-decoration: none; }
+.ai .tile .pic { flex: none; width: 34%; height: auto; aspect-ratio: auto; padding: 16px 14px 0; background: var(--f); }
+.ai .pic img { height: 0; min-height: 100%; object-position: top; border: 4px solid var(--ink); border-bottom: 0; border-radius: 18px 18px 0 0; }
+.ai .tile .cap { container-type: inline-size; flex: 1; min-width: 0; padding: 18px 18px 20px; white-space: normal; }
+.app { display: flex; align-items: center; gap: 12px; }
+.app img { flex: none; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 0 0 2px #fff; }
+.ai b { display: block; font: 900 1.45rem/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; }
+.ai small { margin-top: 10px; font-size: 1rem; line-height: 1.35; }
+.ai u { display: inline-block; margin-top: 8px; font-size: 1rem; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+/* Smalle tegel: het logo maakt plaats voor de naam */
+@container (max-width: 262px) { .app img { display: none; } .ai b { font-size: 1.35rem; } }
 
 .end { background: var(--blue); padding: clamp(40px, 6vw, 80px) max(20px, calc(50vw - 640px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .end p { font: 900 clamp(2.5rem, 7.4vw, 6rem)/.92 var(--display); font-stretch: 84%; letter-spacing: -.02em; }
@@ -138,15 +139,7 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
 #close { min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--pink); color: var(--ink); font-weight: 800; transition: border-radius .3s var(--spring); }
 #close:hover { border-radius: 14px; }
 
-/* Vijf apps: drie boven, twee onder. Op tablet twee aan twee, met een laatste losse tegel over de hele breedte */
-@media (min-width: 1001px) { .ai .row { flex-wrap: wrap; } .ai .tile { flex-basis: calc(33.333% - 3px); } }
-@media (min-width: 701px) and (max-width: 1000px) {
-  .ai .row { flex-wrap: wrap; }
-  .ai .tile { flex-basis: calc(50% - 2px); }
-  .ai .tile:nth-child(odd):last-child { flex-direction: row; flex-basis: 100%; }
-  .ai .tile:nth-child(odd):last-child .pic { width: 50%; }
-  .ai .tile:nth-child(odd):last-child .cap { align-self: center; }
-}
+@media (max-width: 1100px) { .ai .row { grid-template-columns: 1fr 1fr; } }
 /* Tablet: titels mogen afbreken, de beelden in een rij blijven even hoog */
 @media (min-width: 701px) and (max-width: 1000px) {
   #work .row { height: auto; }
@@ -161,12 +154,13 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
   #media, .staand #media { width: min(56vw, var(--hoog) * var(--ar, 1.78)); height: var(--hoog); max-height: none; aspect-ratio: auto; }
   .about { max-height: var(--hoog); overflow: auto; align-content: start; }
 }
-@media (hover: hover) and (min-width: 701px) { .ai .row .tile:hover { flex-grow: 1; } }
 @media (max-width: 700px) {
   .name-s { font-size: 15cqw; }
   .cta, .ctas { width: 100%; }
   .tile.port .pic { aspect-ratio: 9 / 16; }
-  .ai .tile { flex-basis: 100%; }
+  .ai .row { grid-template-columns: 1fr; }
+  .ai .tile .pic { width: 30%; padding: 12px 10px 0; }
+  .ai .tile .cap { padding: 14px 16px 16px; }
   main { padding: 16px 8px; }
   main, .stack { gap: 16px; }
   .row { flex-wrap: wrap; height: auto; }
@@ -202,28 +196,28 @@ dialog::backdrop { background: rgba(11, 13, 46, .75); }
     <h2><span>AI-projecten</span><small>Zelf gebouwd met AI, van idee tot werkende app</small></h2>
     <div class="row">
       <a class="tile" style="--f:#dfe2ff" href="https://marcogamers.nl/meetinthemiddle/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/mitm-start.webp" loading="lazy" alt="Startscherm: Spreek af in het midden"><img src="apps/mitm-result.webp" loading="lazy" alt="Uitkomst: Lelystad ligt in het midden tussen Groningen en Rotterdam"></span>
-        <span class="cap"><span class="app"><img src="apps/mitm-logo.svg" alt=""><b>Meet in the Middle</b></span><small>Vindt een plaats waar iedereen ongeveer even lang onderweg is, met de beste plekken om te eten en drinken.</small><u>Open de app</u></span>
+        <span class="pic"><img src="apps/mitm-start.webp" loading="lazy" alt="Startscherm: Spreek af in het midden"></span>
+        <span class="cap"><span class="app"><img src="apps/mitm-logo.svg" alt=""><b>Meet in the Middle</b></span><small>Vindt een plek die voor iedereen in het midden ligt.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#4a1470" href="https://marcogamers.nl/allergenen-scanner/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/scan-start.webp" loading="lazy" alt="Startscherm: Wat zit erin"><img src="apps/scan-gerecht.webp" loading="lazy" alt="Uitkomst voor een tosti zonder kaas: vraag het na"></span>
-        <span class="cap"><span class="app"><img src="apps/scan-logo.svg" alt=""><b>Allergenenscanner</b></span><small>Scan een streepjescode of typ een gerecht en zie welke allergenen erin kunnen zitten.</small><u>Open de app</u></span>
+        <span class="pic"><img src="apps/scan-start.webp" loading="lazy" alt="Startscherm: Wat zit erin"></span>
+        <span class="cap"><span class="app"><img src="apps/scan-logo.svg" alt=""><b>Allergenenscanner</b></span><small>Laat zien welke allergenen in een product of gerecht kunnen zitten.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#bfe6ff" href="https://marcogamers.nl/yoto-labels/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/yoto-start.webp" loading="lazy" alt="Startscherm: Print je eigen Yoto labels"><img src="apps/yoto-vel.webp" loading="lazy" alt="Voorbeeld van een stickervel met negen labels"></span>
-        <span class="cap"><span class="app"><img src="apps/yoto-logo.svg" alt=""><b>Yoto Label Maker</b></span><small>Maakt van je eigen afbeeldingen een printklaar stickervel met labels voor Yoto-kaarten, op ware grootte.</small><u>Open de app</u></span>
+        <span class="pic"><img src="apps/yoto-start.webp" loading="lazy" alt="Startscherm: Print je eigen Yoto labels"></span>
+        <span class="cap"><span class="app"><img src="apps/yoto-logo.svg" alt=""><b>Yoto Label Maker</b></span><small>Maakt van je eigen afbeeldingen een printklaar stickervel.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#ffe98a" href="https://boodschappen.marcogamers.nl/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/boodschappen-start.webp" loading="lazy" alt="Startscherm: Boodschappen doe je samen"><img src="apps/boodschappen-lijst.webp" loading="lazy" alt="Gedeelde lijst, gesorteerd op afdeling"></span>
-        <span class="cap"><span class="app"><img src="apps/boodschappen-logo.svg" alt=""><b>Samen boodschappen</b></span><small>Eén lijst voor het hele huis. Is iets op, scan de streepjescode en het staat erop.</small><u>Open de app</u></span>
+        <span class="pic"><img src="apps/boodschappen-start.webp" loading="lazy" alt="Startscherm: Boodschappen doe je samen"></span>
+        <span class="cap"><span class="app"><img src="apps/boodschappen-logo.svg" alt=""><b>Samen boodschappen</b></span><small>Eén lijst voor het hele huis. Is iets op, dan scan je het erop.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#d3ec9a" href="https://marcogamers.nl/wijn/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/wijn-start.webp" loading="lazy" alt="Startscherm: Jij kookt, wij kiezen de wijn"><img src="apps/wijn-advies.webp" loading="lazy" alt="Wijnadvies bij boerenkool met worst"></span>
-        <span class="cap"><span class="app"><img src="apps/wijn-logo.svg" alt=""><b>Wijn bij je eten</b></span><small>Typ een gerecht of plak een recept en zie welke supermarktwijn erbij past, met prijs en winkel.</small><u>Open de app</u></span>
+        <span class="pic"><img src="apps/wijn-start.webp" loading="lazy" alt="Startscherm: Jij kookt, wij kiezen de wijn"></span>
+        <span class="cap"><span class="app"><img src="apps/wijn-logo.svg" alt=""><b>Wijn bij je eten</b></span><small>Kiest een supermarktwijn bij je gerecht of recept.</small><u>Open de app</u></span>
       </a>
       <a class="tile" style="--f:#ffc08a" href="https://dinerplanner-8ibweg.fly.dev/" target="_blank" rel="noopener">
-        <span class="pic"><img src="apps/diner-start.webp" loading="lazy" alt="Eerste vraag: Hoeveel volwassenen"><img src="apps/diner-draaiboek.webp" loading="lazy" alt="Draaiboek met wat kok en helper nu moeten doen"></span>
-        <span class="cap"><span class="app"><img src="apps/diner-logo.svg" alt=""><b>Dinerplanner</b></span><small>Vertel wie er komen eten en Claude maakt het menu, de recepten, het draaiboek en de boodschappenlijst.</small><u>Open de app, met toegangscode</u></span>
+        <span class="pic"><img src="apps/diner-start.webp" loading="lazy" alt="Eerste vraag: Hoeveel volwassenen"></span>
+        <span class="cap"><span class="app"><img src="apps/diner-logo.svg" alt=""><b>Dinerplanner</b></span><small>Maakt het menu, de recepten en het draaiboek voor je diner.</small><u>Open de app, met toegangscode</u></span>
       </a>
     </div>
   </section>
