@@ -11,15 +11,17 @@
   const lees = k => {
     try { const s = JSON.parse(localStorage.getItem(k)); return s && Date.now() - s.op < GELDIG ? s.keuze : null; } catch { return null; }
   };
+  // De balk in de kleuren van de app: [knop, knop bij aanwijzen, vlak]
+  const [KNOP, KNOP2, VLAK] = { allergenen: ['#ffd94a', '#ffc61a', '#2b0a45'], yoto: ['#bfe6ff', '#93d5ff', '#33100a'], wijn: ['#d3ec9a', '#bfe070', '#2e0613'] }[app] || ['#ffb0e0', '#ff94d5', '#0b0d2e'];
   let keuze = lees(KEY), actief = false;
 
   if (!$('cookies')) {
     const css = `
-.mg-ck{position:fixed;z-index:2000;inset:auto 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;width:auto;max-width:560px;margin-inline:auto;padding:20px 22px 22px;border:3px solid #ffb0e0;border-radius:28px;background:#0b0d2e;color:#fff;font-size:1rem;line-height:1.4}
+.mg-ck{position:fixed;z-index:2000;inset:auto 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;width:auto;max-width:560px;margin-inline:auto;padding:20px 22px 22px;border:3px solid ${KNOP};border-radius:28px;background:${VLAK};color:#fff;font-size:1rem;line-height:1.4}
 .mg-ck[hidden]{display:none}.mg-ck p{margin:0;color:#fff}.mg-ck a{color:#fff;font-weight:700;text-underline-offset:4px}
 .mg-ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.mg-ck button{min-height:52px;padding:0 12px;border:0;border-radius:99px;background:#ffb0e0;color:#0b0d2e;font:inherit;font-weight:800;text-align:center;cursor:pointer}
-.mg-ck button:hover{background:#ff94d5}.mg-ck :focus-visible,.mg-ck:focus-visible{outline:3px solid #fff;outline-offset:2px}`;
+.mg-ck button{min-height:52px;padding:0 12px;border:0;border-radius:99px;background:${KNOP};color:${VLAK};font:inherit;font-weight:800;text-align:center;cursor:pointer}
+.mg-ck button:hover{background:${KNOP2}}.mg-ck :focus-visible,.mg-ck:focus-visible{outline:3px solid #fff;outline-offset:2px}`;
     // Een CSP zonder 'unsafe-inline' (allergenenscanner) blokkeert een <style>, een stylesheet-object niet
     try {
       const blad = new CSSStyleSheet();

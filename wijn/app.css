@@ -1,3 +1,15 @@
+/* Eigen kleuren van deze app: bordeaux en druifgroen. Ze staan hier en niet in de kopie van marcogamers-design, zodat je die kopie kunt vernieuwen.
+   De namen blijven die van de stijl: --mg-blue is de merkkleur, --mg-pink het zwaartepunt. */
+:root {
+  --mg-blue: #8f1239; --mg-blue-hover: #a82c52; --mg-blue-press: #6f0b2b; --mg-pink: #d3ec9a; --mg-pink-hover: #bfe070;
+  --mg-ink: #2e0613; --mg-ink-soft: #74495a; --mg-lilac: #fdeef2; --mg-lilac-2: #f8d7e0; --mg-night: #421222; --mg-night-2: #5c1f34;
+  --surface-page: #fdeef2; --surface-card: #ffffff; --surface-card-2: #f8d7e0; --text-primary: #2e0613; --text-secondary: #74495a; --text-accent: #8f1239; --selected: #2e0613; --selected-text: #ffffff; --selected-accent: #d3ec9a; --selected-soft: #e6b6c5; --border-hairline: #2e061324; --border-strong: #2e061380; --focus-ring: 3px solid #2e0613;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --surface-page: #22050f; --surface-card: #421222; --surface-card-2: #5c1f34; --text-primary: #fff0f4; --text-secondary: #e6b6c5; --text-accent: #ffb3c7; --selected: #ffffff; --selected-text: #2e0613; --selected-accent: #8f1239; --selected-soft: #74495a; --border-hairline: #fff0f424; --border-strong: #fff0f480; --focus-ring: 3px solid #fff0f4; }
+}
+.mg-card--pink { --card-soft: #3d4a1c; }
+
 /* Pagina-opmaak bovenop stijl/styles.css. Kleuren en maten komen uit de variabelen daar. */
 [hidden] { display: none !important; }
 body { overflow-x: clip; }
@@ -23,10 +35,10 @@ body { overflow-x: clip; }
 .v-tafel { fill: var(--mg-blue-press); } .v-bord { fill: #fff; } .v-rand { fill: var(--mg-lilac-2); }
 .v-eten1 { fill: var(--mg-block-1); } .v-eten2 { fill: var(--mg-block-3); } .v-eten3 { fill: var(--mg-block-4); }
 .v-glas { fill: var(--mg-blue-hover); }
-.v-wijn { fill: var(--mg-block-2); transition: fill var(--dur-base); }
+.v-wijn { fill: #4a0419; transition: fill var(--dur-base); }
 .v-bel { fill: #fff; opacity: 0; transition: opacity var(--dur-base); }
 .tafel[data-wijn="wit"] .v-wijn { fill: var(--mg-lilac); }
-.tafel[data-wijn="rose"] .v-wijn { fill: var(--mg-pink); }
+.tafel[data-wijn="rose"] .v-wijn { fill: #ffb0e0; }
 .tafel[data-wijn="bubbel"] .v-wijn { fill: var(--mg-lilac); } .tafel[data-wijn="bubbel"] .v-bel { fill: var(--mg-blue); opacity: 1; }
 .tafel[data-wijn="zoet"] .v-wijn { fill: var(--mg-block-4); }
 
