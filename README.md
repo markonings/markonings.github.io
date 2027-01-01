@@ -9,7 +9,7 @@ Statische site op GitHub Pages (custom domain via `CNAME`).
   - allergenenscanner `GTM-TDCP7X9Q` / `G-5G71NJF93Y`: ook rechtstreeks, en bewust alleen dát een onderdeel is gebruikt. Nooit allergieën, producten of uitslagen, geen "Verbeterde meting" in GA4 en geen pixels
   - Wijn bij je eten `GTM-K4LCKZTG` / `G-C524B5NJGS`: ook rechtstreeks. Nooit het gerecht of het recept
   - Samen boodschappen (`G-M88HTSYWVL`, zonder container) draait op Fly.io met een eigen variant van dit bestand, omdat de link van een lijst geheim is. Zie de README van `markonings/boodschappen`
-  - Dinerplanner (`G-KENLYZDME4`, zonder container) draait ook op Fly.io met een eigen variant: diners en allergieën mogen niet mee. Zie de README van `markonings/recepten`
+  - Dinerplanner `GTM-M95BMWVV` / `G-KENLYZDME4` draait ook op Fly.io met een eigen variant: diners en allergieën mogen niet mee. Zie de README van `markonings/recepten`
 - `/wijn/` – kopie van de app uit `markonings/wijn` (privé). Wijzig hem daar en kopieer met `scripts/zet-live.sh`
 - `/boodschappen/` – doorverwijzing naar https://boodschappen.marcogamers.nl/ (CNAME bij TransIP naar Fly.io), voor links van vroeger. Showreel en cv linken rechtstreeks
 - `/cookies.html` – uitleg voor bezoekers, in het Engels op `/cookies-en.html` (de Yoto-app linkt daarnaar in het Engels). Houd beide gelijk. Pas die aan als er iets verandert aan wat je meet, en vóór je een marketingpixel plaatst.
